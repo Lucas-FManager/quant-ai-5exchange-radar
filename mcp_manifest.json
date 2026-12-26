@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "name": "quant-ai-5exchange-radar",
+  "display_name": "Quant AI · 5-Exchange Microstructure & Funding Arbitrage MCP Toolkit",
+  "version": "1.0.0",
+  "author": "Lucas Nguyen (@Lucas-FManager)",
+  "license": "MIT",
+  "repository": "https://github.com/Lucas-FManager/quant-ai-5exchange-radar",
+  "read_only": true,
+  "requires_api_keys": false,
+  "compatible_ecosystems": [
+    "Bitget Agent Hub Season 2 (MCP / Composable Skills)",
+    "OKX AI Builder TradeKit",
+    "Superteam Earn AI & Quant Research Agents",
+    "Model Context Protocol (MCP) Clients"
+  ],
+  "tools": [
+    {
+      "name": "get_5exchange_microstructure",
+      "description": "Fetch live BTCUSDT reference price, mark/index basis, and cross-venue liquidity snapshot from Binance, Bybit Global, Bitget, and Gate.io public REST endpoints.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "default": "BTCUSDT",
+            "description": "Perpetual contract base pair symbol (e.g. BTCUSDT, ETHUSDT, SOLUSDT)."
+          }
+        }
+      }
+    },
+    {
+      "name": "scan_funding_rate_arbitrage",
+      "description": "Normalize dynamic funding intervals (1h/2h/4h/8h -> 8h-equivalent & annualized APR) across Binance, Bybit Global, Bitget, and Gate.io perpetual contracts to surface liquid delta-neutral funding carry spreads.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "min_volume_usd": {
+            "type": "number",
+            "default": 4000000,
+            "description": "Minimum 24h quote volume on both legs in USD."
+          },
+          "min_apr_pct": {
+            "type": "number",
+            "default": 45.0,
+            "description": "Minimum annualized net funding spread percentage."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 5,
+            "description": "Maximum number of top spreads to return."
+          }
+        }
+      }
+    },
+    {
+      "name": "scan_defillama_zero_il_yields",
+      "description": "Query DeFiLlama public yields endpoint and filter zero-impermanent-loss stablecoin pools across Base, Arbitrum, Solana, BNB Chain, Ethereum, and Optimism.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "min_tvl_usd": {
+            "type": "number",
+            "default": 3000000,
+            "description": "Minimum pool TVL in USD."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 5,
+            "description": "Maximum number of pools to return."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+*.secret.json
+SUBMISSION_PACK_Q1_2027.md

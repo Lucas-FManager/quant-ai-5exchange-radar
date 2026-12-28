@@ -8,10 +8,10 @@ Real-time multi-exchange quantitative market scanner, **dynamic-interval normali
 
 ## Features / Tính năng nổi bật
 
-- **Zero API Keys / Read-Only Safety**: Uses strictly public REST market telemetry — safe for autonomous research agents and open-source verification.
-- **Dynamic Funding Interval Normalization**: Fetches contract-level funding intervals directly from Binance (`fundingInfo`), Bybit Global (`fundingIntervalHour`), Bitget (`fundInterval`), and Gate.io (`funding_interval`) before computing annualized delta-neutral carry APR.
-- **Composable MCP Manifest (`mcp_manifest.json`)**: Ready for integration into **Bitget Agent Hub Season 2**, **OKX AI Builder TradeKit**, and **Solana / Superteam Earn** AI & quant research workflows.
-- **Liquidity & Price-Alignment Guardrails**: Filters out illiquid contracts and extreme mark-price depegs automatically.
+- **Zero API Keys / Read-Only Safety**: Uses strictly public REST market telemetry by default (`dry_run=True` & zero-withdrawal invariants) — safe for autonomous research agents and open-source verification.
+- **5-Exchange Dynamic Funding Interval Normalization (`>= 110% APR` Hurdle)**: Fetches contract-level funding intervals across **Binance** (`fundingInfo`), **Bybit Global** (`fundingIntervalHour`), **OKX V5** (`USDT-SWAP` top-liquidity interval inference), **Bitget** (`fundInterval`), and **Gate.io** (`funding_interval`) before computing annualized delta-neutral carry APR.
+- **`1 Core Engine — Multi-Exchange MCP Adapters` (`mcp_manifest.json` v1.3.0, 8 Tools)**: Composable JSON-RPC 2.0 `stdio` & Streamable HTTP MCP toolkit ready for **Bitget Agent Hub**, **OKX AI Builder TradeKit**, **Coinbase Base AgentKit / x402**, **BNB Chain**, and **Solana / Superteam Earn** autonomous capital agents.
+- **Fail-Closed Walk-Forward OOS Quant Verification**: Strict chronological `60% Train / 20% Validation / 20% Out-of-Sample` benchmark with causal `t-1` execution, full fee + slippage modeling, Hard Anti-Trap EV gates, and automatic `HALT_NO_POSITIVE_EV_OOS` circuit breaker when market regimes turn choppy.
 
 ---
 
@@ -21,16 +21,16 @@ Real-time multi-exchange quantitative market scanner, **dynamic-interval normali
 git clone https://github.com/Lucas-FManager/quant-ai-5exchange-radar.git
 cd quant-ai-5exchange-radar
 
-# Human-readable terminal table (top 5 spreads)
-python3 quant_radar_cli.py --limit 5
+# Human-readable terminal table (top 5 spreads across 5 exchanges, >= 110% APR hurdle)
+python3 quant_radar_cli.py --limit 5 --min-apr 110
 
 # Machine-readable JSON output for AI Agents / pipelines
-python3 quant_radar_cli.py --limit 5 --min-vol 5000000 --min-apr 50 --json
+python3 quant_radar_cli.py --limit 5 --min-vol 5000000 --min-apr 110 --json
 
 # Live 24/7 Tokenized U.S. Stock (rNVDA) L2 Orderbook Imbalance on Bitget UEX (0 API keys needed)
 python3 bitget_uta_mcp_server.py --rstock-demo RNVDAUSDT --category SPOT
 
-# Launch standard JSON-RPC 2.0 stdio MCP Server for Claude / Cursor / Bitget Agent Hub
+# Launch standard JSON-RPC 2.0 stdio MCP Server (8 tools) for Claude / Cursor / AI Agent Hubs
 python3 bitget_uta_mcp_server.py
 ```
 
@@ -40,13 +40,17 @@ python3 bitget_uta_mcp_server.py
 
 ```text
 quant-ai-5exchange-radar/
-├── bitget_uta_mcp_server.py          # Bitget V3 UTA + Tokenized U.S. Stocks stdio MCP Server
-├── quant_radar_cli.py                # Zero-dependency stdlib cross-CEX funding arbitrage CLI
-├── skills/bitget-uta-agent/SKILL.md  # Composable Agent Skill definition for Bitget Agent Hub
-├── BITGET_AGENT_HUB_SUBMISSION.md    # Bitget AI × Crypto Builder / Agent Hub technical dossier
-├── mcp_manifest.json                 # Composable MCP & Agent Skill tool manifest (v1.2.0)
-├── LICENSE                           # MIT License
-└── README.md                         # Bilingual documentation
+├── bitget_uta_mcp_server.py                        # JSON-RPC 2.0 stdio MCP Server (8 tools, zero-withdrawal safety)
+├── quant_radar_cli.py                              # Zero-dependency 5-CEX normalized funding arbitrage CLI (Binance/Bybit/OKX/Bitget/Gate)
+├── mcp_manifest.json                               # Composable MCP & Agent Skill tool manifest (8/8 tools synchronized)
+├── skills/
+│   ├── 5exchange-quant-mcp/SKILL.md                # Multi-Exchange Funding & Anti-Trap Risk Guard Skill
+│   ├── okx-tradekit-radar/SKILL.md                 # OKX V5 USDT-SWAP & AI Builder TradeKit Skill
+│   └── bitget-uta-agent/SKILL.md                   # Bitget V3 UTA & Tokenized U.S. Stocks (rNVDA) Skill
+├── QUANT_MCP_ARCHITECTURE_AND_OOS_BENCHMARK.md     # 1-Core Multi-Adapter MCP design & 60/20/20 Walk-Forward OOS verification
+├── BITGET_AGENT_HUB_SUBMISSION.md                  # Bitget AI × Crypto Builder / Agent Hub technical dossier
+├── LICENSE                                         # MIT License
+└── README.md                                       # Bilingual documentation
 ```
 
 ---

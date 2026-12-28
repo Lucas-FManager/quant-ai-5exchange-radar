@@ -1,26 +1,148 @@
 {
   "schema_version": "1.0",
   "name": "quant-ai-5exchange-radar",
-  "display_name": "Quant AI · 5-Exchange Microstructure & Funding Arbitrage MCP Toolkit",
-  "version": "1.2.0",
+  "display_name": "Quant AI · 5-Exchange Microstructure, Bitget V3 UTA & Funding Arbitrage MCP Toolkit",
+  "version": "1.3.0",
   "author": "Lucas Nguyen (@Lucas-FManager)",
   "license": "MIT",
   "repository": "https://github.com/Lucas-FManager/quant-ai-5exchange-radar",
   "mcp_stdio_entrypoint": "python3 bitget_uta_mcp_server.py",
   "skill_path": "skills/bitget-uta-agent/SKILL.md",
+  "skills": [
+    "skills/bitget-uta-agent/SKILL.md",
+    "skills/5exchange-quant-mcp/SKILL.md",
+    "skills/okx-tradekit-radar/SKILL.md"
+  ],
   "read_only": false,
   "requires_api_keys": false,
-  "security_model": "Public market/rStock tools require 0 keys; V3 UTA execution tools enforce zero-withdrawal key check, dry_run=true default, and BITGET_MAX_ORDER_USD cap.",
+  "security_model": "Public market/rStock/5-exchange/DeFiLlama tools require 0 keys; V3 UTA execution tools enforce zero-withdrawal key check, dry_run=true default, live market-order price lookup fail-closed guard, and BITGET_MAX_ORDER_USD cap.",
   "compatible_ecosystems": [
     "Bitget Agent Hub Season 2 (MCP / Composable Skills)",
     "OKX AI Builder TradeKit",
     "Superteam Earn AI & Quant Research Agents",
+    "Coinbase Base Builder Grants x402",
     "Model Context Protocol (MCP) Clients"
   ],
   "tools": [
     {
+      "name": "get_bitget_uta_market_and_rstocks",
+      "description": "Fetch live L2 orderbook imbalance, price, volume, and funding telemetry on Bitget UEX across Crypto Perps (BTCUSDT, SOLUSDT) and 24/7 Tokenized U.S. Stocks (RNVDAUSDT SPOT, TSLAUSDT, NVDAUSDT USDT-FUTURES). Requires zero API keys.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "default": "RNVDAUSDT",
+            "description": "Ticker symbol, e.g. RNVDAUSDT, BTCUSDT, NVDAUSDT, TSLAUSDT."
+          },
+          "category": {
+            "type": "string",
+            "enum": ["SPOT", "USDT-FUTURES"],
+            "default": "SPOT"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_bitget_uta_account_health",
+      "description": "Query authenticated Bitget V3 Unified Trading Account (UTA) equity, margin ratio, hedge-mode configuration, and verify zero-withdrawal API key isolation.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_bitget_uta_positions",
+      "description": "Query live open positions on Bitget V3 UTA (including 0-capital Position Boost Voucher positions) for automated trailing profit guard.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "default": "USDT-FUTURES"
+          },
+          "symbol": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      }
+    },
+    {
+      "name": "flash_close_bitget_uta_position",
+      "description": "Flash-close an open Bitget V3 UTA futures position (dry_run=true by default; set dry_run=false to execute live profit lock).",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Symbol to close, e.g. BTCUSDT or NVDAUSDT."
+          },
+          "category": {
+            "type": "string",
+            "default": "USDT-FUTURES"
+          },
+          "pos_side": {
+            "type": "string",
+            "default": "",
+            "description": "Optional hedge side: long or short."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    {
+      "name": "place_bitget_uta_order",
+      "description": "Place a risk-capped order on Bitget V3 UTA across SPOT Crypto, Tokenized U.S. Stocks (RNVDAUSDT), or USDT-FUTURES (dry_run=true by default; guarded by BITGET_MAX_ORDER_USD with live last_price lookup for market orders).",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "required": ["category", "symbol", "side", "order_type", "qty"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["SPOT", "USDT-FUTURES", "MARGIN"]
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": ["buy", "sell"]
+          },
+          "order_type": {
+            "type": "string",
+            "enum": ["limit", "market"]
+          },
+          "qty": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string",
+            "default": ""
+          },
+          "pos_side": {
+            "type": "string",
+            "default": ""
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    {
       "name": "get_5exchange_microstructure",
-      "description": "Fetch live BTCUSDT reference price, mark/index basis, and cross-venue liquidity snapshot from Binance, Bybit Global, Bitget, and Gate.io public REST endpoints.",
+      "description": "Fetch live reference price, funding, and cross-venue liquidity snapshot from Binance, Bybit Global, OKX, Bitget, and Gate.io public REST endpoints.",
       "read_only": true,
       "input_schema": {
         "type": "object",
@@ -35,19 +157,19 @@
     },
     {
       "name": "scan_funding_rate_arbitrage",
-      "description": "Normalize dynamic funding intervals (1h/2h/4h/8h -> 8h-equivalent & annualized APR) across Binance, Bybit Global, Bitget, and Gate.io perpetual contracts to surface liquid delta-neutral funding carry spreads.",
+      "description": "Normalize dynamic funding intervals (1h/2h/4h/8h -> 8h-equivalent & annualized APR) across Binance, Bybit Global, OKX, Bitget, and Gate.io perpetual contracts to surface liquid delta-neutral funding carry spreads (default >= 110% APR).",
       "read_only": true,
       "input_schema": {
         "type": "object",
         "properties": {
           "min_volume_usd": {
             "type": "number",
-            "default": 4000000,
+            "default": 4000000.0,
             "description": "Minimum 24h quote volume on both legs in USD."
           },
           "min_apr_pct": {
             "type": "number",
-            "default": 45.0,
+            "default": 110.0,
             "description": "Minimum annualized net funding spread percentage."
           },
           "limit": {
@@ -60,14 +182,14 @@
     },
     {
       "name": "scan_defillama_zero_il_yields",
-      "description": "Query DeFiLlama public yields endpoint and filter zero-impermanent-loss stablecoin pools across Base, Arbitrum, Solana, BNB Chain, Ethereum, and Optimism.",
+      "description": "Query DeFiLlama public yields endpoint and filter zero-impermanent-loss stablecoin pools across Base, Arbitrum, Solana, BSC, Ethereum, and Optimism.",
       "read_only": true,
       "input_schema": {
         "type": "object",
         "properties": {
           "min_tvl_usd": {
             "type": "number",
-            "default": 3000000,
+            "default": 3000000.0,
             "description": "Minimum pool TVL in USD."
           },
           "limit": {

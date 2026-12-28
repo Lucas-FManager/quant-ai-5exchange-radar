@@ -26,6 +26,12 @@ python3 quant_radar_cli.py --limit 5
 
 # Machine-readable JSON output for AI Agents / pipelines
 python3 quant_radar_cli.py --limit 5 --min-vol 5000000 --min-apr 50 --json
+
+# Live 24/7 Tokenized U.S. Stock (rNVDA) L2 Orderbook Imbalance on Bitget UEX (0 API keys needed)
+python3 bitget_uta_mcp_server.py --rstock-demo RNVDAUSDT --category SPOT
+
+# Launch standard JSON-RPC 2.0 stdio MCP Server for Claude / Cursor / Bitget Agent Hub
+python3 bitget_uta_mcp_server.py
 ```
 
 ---
@@ -34,10 +40,13 @@ python3 quant_radar_cli.py --limit 5 --min-vol 5000000 --min-apr 50 --json
 
 ```text
 quant-ai-5exchange-radar/
-├── quant_radar_cli.py   # Zero-dependency stdlib cross-CEX scanner CLI
-├── mcp_manifest.json    # Composable MCP & Agent Skill tool manifest (read-only)
-├── LICENSE              # MIT License
-└── README.md            # Bilingual documentation
+├── bitget_uta_mcp_server.py          # Bitget V3 UTA + Tokenized U.S. Stocks stdio MCP Server
+├── quant_radar_cli.py                # Zero-dependency stdlib cross-CEX funding arbitrage CLI
+├── skills/bitget-uta-agent/SKILL.md  # Composable Agent Skill definition for Bitget Agent Hub
+├── BITGET_AGENT_HUB_SUBMISSION.md    # Bitget AI × Crypto Builder / Agent Hub technical dossier
+├── mcp_manifest.json                 # Composable MCP & Agent Skill tool manifest (v1.2.0)
+├── LICENSE                           # MIT License
+└── README.md                         # Bilingual documentation
 ```
 
 ---

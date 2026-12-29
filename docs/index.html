@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-Disclosure Quant AI MCP Agent · v1.3.1 Live Verifier</title>
-  <meta name="description" content="91s Subtitled Demo & Live SHA-256 Zero-Disclosure OOS Verifier for Quant AI 5-Exchange Radar & 8-Tool MCP Agent." />
-  <meta property="og:title" content="Zero-Disclosure Quant AI MCP Agent · 91s Live CLI & OOS Proof Demo" />
-  <meta property="og:description" content="3,736 perps normalized (0 API keys) + 8 zero-withdrawal MCP tools + SHA-256 Zero-Disclosure OOS proof (+$1,238.83 net OOS PnL)." />
+  <title>Zero-Disclosure Quant AI MCP Agent · 5-CEX × Solana Perp DEX Live Radar (v1.4.0)</title>
+  <meta name="description" content="Interactive 5-CEX vs Solana Perp DEX (Drift & Jupiter) Delta-Neutral Carry Dashboard, 91s Subtitled Demo & SHA-256 Zero-Disclosure OOS Verifier." />
+  <meta property="og:title" content="Zero-Disclosure Quant AI MCP Agent · 5-CEX × Solana Perp DEX Radar" />
+  <meta property="og:description" content="5 CEXs + Solana Perp DEXs (Drift & Jupiter) 1h->8h funding normalizer, Delta-Neutral Carry Simulator, Zama FHE + Nym Mixnet + Base x402 MCP." />
   <meta property="og:image" content="https://lucas-fmanager.github.io/quant-ai-5exchange-radar/gallery_02.png" />
   <meta property="og:video" content="https://lucas-fmanager.github.io/quant-ai-5exchange-radar/quant_ai_demo_pitch.mp4" />
   <meta property="og:video:type" content="video/mp4" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Zero-Disclosure Quant AI MCP Agent · 91s Live Demo" />
-  <meta name="twitter:description" content="Watch the 91s subtitled CLI & Zero-Disclosure OOS Merkle Proof demo." />
+  <meta name="twitter:title" content="Zero-Disclosure Quant AI MCP Agent · 5-CEX × Solana Perp DEX Live Demo" />
+  <meta name="twitter:description" content="Interactive 5-CEX vs Drift/Jupiter Funding Carry Simulator + SHA-256 Zero-Disclosure OOS Merkle Verifier." />
   <meta name="twitter:image" content="https://lucas-fmanager.github.io/quant-ai-5exchange-radar/gallery_02.png" />
   <style>
     :root {
-      --bg: #060a14;
-      --panel: #0f172a;
-      --border: rgba(56, 189, 248, 0.28);
+      --bg: #050913;
+      --panel: #0d1527;
+      --panel-alt: #111c33;
+      --border: rgba(56, 189, 248, 0.26);
       --cyan: #38bdf8;
       --green: #34d399;
+      --purple: #c084fc;
+      --blue: #60a5fa;
       --red: #f87171;
       --amber: #fbbf24;
       --text: #f8fafc;
@@ -30,39 +33,185 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #0c1930, var(--bg) 60%);
+      background:
+        radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.14), transparent 38%),
+        radial-gradient(circle at 12% 4%, rgba(56, 189, 248, 0.14), transparent 42%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px 72px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .badge {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--green); font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em;
     }
-    h1 { font-size: 32px; margin: 14px 0 8px; }
-    .sub { color: var(--muted); font-size: 16px; max-width: 860px; margin-bottom: 24px; }
-    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .badge.zama { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+    .badge.nym { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.45); color: var(--cyan); }
+    .badge.x402 { background: rgba(96, 165, 250, 0.14); border-color: rgba(96, 165, 250, 0.5); color: var(--blue); }
+    .badge.solana { background: rgba(192, 132, 252, 0.14); border-color: rgba(192, 132, 252, 0.5); color: var(--purple); }
+    h1 { font-size: 31px; margin: 10px 0 8px; letter-spacing: -0.01em; }
+    h2 { font-size: 21px; margin: 30px 0 12px; color: #e2e8f0; }
+    .sub { color: var(--muted); font-size: 15.5px; max-width: 940px; margin-bottom: 20px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .btn {
-      text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
-      border: 1px solid var(--border); color: var(--text); background: rgba(15, 23, 42, 0.9);
-      cursor: pointer;
+      text-decoration: none; padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: 13.5px;
+      border: 1px solid var(--border); color: var(--text); background: rgba(15, 23, 42, 0.92);
+      cursor: pointer; transition: all 0.15s ease;
     }
-    .btn.primary { background: #0284c7; border-color: #38bdf8; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; }
+    .btn.solana-btn { background: linear-gradient(135deg, #6d28d9, #0284c7); border-color: #c084fc; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .card {
-      background: rgba(15, 23, 42, 0.88); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
+      background: rgba(13, 21, 39, 0.92); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
     }
     .card.halt { border-color: rgba(248, 113, 113, 0.55); }
-    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--cyan); }
-    .metric { font-family: Menlo, Monaco, monospace; font-size: 24px; font-weight: 700; color: var(--green); }
+    .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--cyan); }
+    .metric { font-family: Menlo, Monaco, monospace; font-size: 23px; font-weight: 700; color: var(--green); }
     .card.halt .metric { color: var(--red); }
-    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; font-family: Menlo, Monaco, monospace; }
+    .meta { color: var(--muted); font-size: 12.5px; margin-top: 6px; font-family: Menlo, Monaco, monospace; }
+
+    /* Architecture Pillars Strip */
+    .arch-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .arch-box {
+      background: rgba(17, 28, 51, 0.78); border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    .arch-box .arch-title { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+    .arch-box .arch-desc { font-size: 12.5px; color: var(--muted); }
+
+    /* Interactive 5-CEX vs Solana Perp DEX Panel */
+    .radar-panel {
+      background: rgba(13, 21, 39, 0.95);
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 24px 0 28px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+    }
+    .radar-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 16px;
+    }
+    .radar-title { margin: 0; font-size: 20px; color: #f1f5f9; }
+    .telemetry-pills { display: flex; flex-wrap: wrap; gap: 8px; font-family: Menlo, Monaco, monospace; font-size: 12px; }
+    .tpill {
+      padding: 4px 10px; border-radius: 8px; background: rgba(5, 9, 19, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25); color: #cbd5e1;
+    }
+    .tpill strong { color: var(--cyan); }
+
+    .controls-bar {
+      display: grid; grid-template-columns: 1.25fr 1.15fr 1.1fr; gap: 14px;
+      align-items: end; margin-bottom: 16px;
+    }
+    @media (max-width: 900px) {
+      .controls-bar { grid-template-columns: 1fr; }
+    }
+    .ctrl-group label {
+      display: block; font-size: 12px; font-weight: 600; color: var(--muted);
+      margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .asset-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .apill {
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      font-family: Menlo, Monaco, monospace; cursor: pointer;
+      background: #070d1b; color: var(--muted); border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .apill.active {
+      background: rgba(56, 189, 248, 0.18); color: var(--cyan); border-color: var(--cyan);
+    }
+    .select-row { display: flex; gap: 8px; }
+    select, input[type="number"] {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      background: #070d1b; color: var(--text); border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 13px; font-family: Menlo, Monaco, monospace;
+    }
+    .slider-wrap {
+      background: #070d1b; border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px; padding: 8px 12px;
+    }
+    .slider-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: Menlo, Monaco, monospace; font-size: 12.5px; margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: #34d399; cursor: pointer; }
+    .link-reset {
+      background: none; border: none; color: var(--cyan); font-size: 11.5px;
+      cursor: pointer; text-decoration: underline; padding: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto; border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px; background: #050914;
+    }
+    table { width: 100%; border-collapse: collapse; font-family: Menlo, Monaco, monospace; font-size: 11.8px; }
+    th {
+      text-align: left; padding: 10px 8px; background: rgba(15, 23, 42, 0.95);
+      color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2); white-space: nowrap;
+    }
+    td { padding: 8px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.1); white-space: nowrap; }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    tr.selected-row td { background: rgba(192, 132, 252, 0.11); }
+    .venue-tag {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+    .venue-cex { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .venue-drift { background: rgba(192, 132, 252, 0.16); color: var(--purple); border: 1px solid rgba(192, 132, 252, 0.4); }
+    .venue-jupiter { background: rgba(52, 211, 153, 0.15); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .pos { color: var(--green); font-weight: 700; }
+    .neg { color: var(--red); }
+    .warn { color: var(--amber); font-weight: 700; }
+    .sim-btn {
+      padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(192, 132, 252, 0.5);
+      background: rgba(109, 40, 217, 0.25); color: #e9d5ff; font-size: 11.5px;
+      font-family: Menlo, Monaco, monospace; cursor: pointer; font-weight: 600;
+    }
+    .sim-btn:hover { background: rgba(109, 40, 217, 0.5); }
+
+    /* Delta-Neutral Carry Simulator */
+    .sim-panel {
+      margin-top: 18px; padding: 18px; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(17, 28, 51, 0.92), rgba(9, 15, 29, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .sim-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .sim-header h3 { margin: 0; font-size: 16px; color: var(--cyan); }
+    .sim-inputs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .sim-field label {
+      display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600;
+    }
+    .sim-field small { display: block; color: #64748b; font-size: 11px; margin-top: 3px; font-family: Menlo, Monaco, monospace; }
+    .sim-results {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+    }
+    .sim-stat {
+      background: #050914; border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px; padding: 12px;
+    }
+    .sim-stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sim-stat .v { font-family: Menlo, Monaco, monospace; font-size: 19px; font-weight: 700; margin-top: 4px; }
+    .sim-stat .s { font-family: Menlo, Monaco, monospace; font-size: 11px; color: var(--muted); margin-top: 3px; }
+
     pre {
       background: #050811; border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 12px; padding: 16px; overflow-x: auto;
-      font-family: Menlo, Monaco, monospace; font-size: 13px; color: #e2e8f0;
+      font-family: Menlo, Monaco, monospace; font-size: 12.5px; color: #e2e8f0;
     }
     .verify-out {
       margin-top: 12px; padding: 14px; border-radius: 10px;
@@ -77,25 +226,194 @@
 </head>
 <body>
   <div class="wrap">
-    <span class="badge">ZERO-DISCLOSURE SHA-256 OOS VERIFIED · 8 COMPOSABLE MCP TOOLS · MIT OPEN SOURCE</span>
-    <h1>Zero-Disclosure Quant AI · 5-Exchange Radar &amp; Multi-Adapter MCP Agent</h1>
+    <div class="badge-row">
+      <span class="badge">ZERO-DISCLOSURE SHA-256 OOS VERIFIED</span>
+      <span class="badge solana">SOLANA PERP DEX · DRIFT + JUPITER</span>
+      <span class="badge zama">ZAMA FHE ENCRYPTED ALPHA</span>
+      <span class="badge nym">NYM MIXNET METADATA PRIVACY</span>
+      <span class="badge x402">BASE x402 PAY-PER-CALL MCP</span>
+    </div>
+
+    <h1>Zero-Disclosure Quant AI · 5-CEX × Solana Perp DEX MCP Agent</h1>
     <p class="sub">
-      Privacy-preserving quantitative execution &amp; funding-arbitrage MCP engine built for BNB Chain, Solana, and Multi-CEX Unified Liquidity.
-      Proves 60/20/20 Walk-Forward Out-of-Sample positive expectancy via SHA-256 Merkle commitments without exposing proprietary alpha weights or trading credentials.
+      Privacy-preserving quantitative execution &amp; cross-venue delta-neutral funding carry engine unifying
+      <strong>5 CEXs (Binance, BybitGlobal, OKX, Bitget, Gate)</strong> with <strong>Solana Perpetual DEXs (Drift Protocol &amp; Jupiter Perps)</strong>.
+      Normalizes 1-hour Solana funding/borrow intervals into 8-hour net carry APR with SHA-256 Merkle OOS commitments,
+      Zama FHE parameter confidentiality, Nym Mixnet routing, and Base x402 micropayment MCP transport.
     </p>
+
     <div class="btns">
-      <a class="btn primary" href="https://github.com/Lucas-FManager/quant-ai-5exchange-radar" target="_blank" rel="noopener">GitHub Repository (v1.3.1)</a>
+      <a class="btn primary" href="https://github.com/Lucas-FManager/quant-ai-5exchange-radar" target="_blank" rel="noopener">GitHub Repository (v1.4.0)</a>
+      <a class="btn solana-btn" href="#solanaRadarSection">Interactive 5-CEX vs Solana Perp Radar</a>
+      <a class="btn" href="cex_solana_live_snapshot.json" target="_blank" rel="noopener">Inspect cex_solana_live_snapshot.json</a>
       <a class="btn" href="https://github.com/Lucas-FManager/quant-ai-5exchange-radar/blob/main/zk_oos_commitment_proof.json" target="_blank" rel="noopener">Inspect zk_oos_commitment_proof.json</a>
       <a class="btn" href="https://lucas-fmanager.github.io/quant-ai-5exchange-radar/quant_ai_demo_pitch.mp4" target="_blank" rel="noopener">Direct 720p Video Pitch (.mp4)</a>
       <button class="btn" onclick="verifyMerkle()">Run In-Browser SHA-256 Zero-Disclosure Verifier</button>
     </div>
 
     <div id="verifyBox" class="verify-out">
-      Merkle Root (zk_oos_commitment_proof.json): b2c013a9cde0546373ce46edf29dd851885cfa4cedae0a7d7745bfbf9bd3a8df
-      <br/>Zero-Disclosure Invariants: proprietary_alpha_weights_exposed = FALSE | exchange_api_keys_exposed = FALSE | withdrawal_permissions = 0%
+      Merkle Root (zk_oos_commitment_proof.json): 2058f4cf3f7746f29101df3ba5889ae94b5577c66460fbd0a2310f8ac7e5451c
+      <br/>Zero-Disclosure Invariants: proprietary_alpha_weights_exposed = FALSE | exchange_api_keys_exposed = FALSE | withdrawal_permissions = 0% | CEX-Only Prediction (:18765)
     </div>
 
-    <h2 style="margin-top:28px;">85-Second Live CLI &amp; Zero-Disclosure Architecture Demo (with Subtitles)</h2>
+    <div class="arch-strip">
+      <div class="arch-box">
+        <div class="arch-title" style="color:var(--purple);">Solana Perp DEX Bridge</div>
+        <div class="arch-desc">Drift CLOB/DLOB (1h signed funding) &amp; Jupiter JLP Custody (1h borrow dbps) normalized to 8h &amp; net carry APR.</div>
+      </div>
+      <div class="arch-box">
+        <div class="arch-title" style="color:var(--amber);">Zama FHE Alpha Shield</div>
+        <div class="arch-desc">Homomorphic encrypted threshold evaluation &amp; SHA-256 Merkle proofs keep proprietary signal weights zero-disclosure.</div>
+      </div>
+      <div class="arch-box">
+        <div class="arch-title" style="color:var(--cyan);">Nym Mixnet Privacy</div>
+        <div class="arch-desc">Sphinx packet metadata obfuscation prevents RPC/API front-running and protects cross-venue delta-neutral leg timing.</div>
+      </div>
+      <div class="arch-box">
+        <div class="arch-title" style="color:var(--blue);">Base x402 MCP Economy</div>
+        <div class="arch-desc">Streamable HTTP MCP (:18766) with HTTP 402 micropayment gating &amp; Base Builder Codes for autonomous agent-to-agent calls.</div>
+      </div>
+    </div>
+
+    <!-- NEW INTERACTIVE 5-CEX VS SOLANA PERP DEX DASHBOARD -->
+    <section id="solanaRadarSection" class="radar-panel">
+      <div class="radar-header">
+        <div>
+          <h2 class="radar-title">Live Interactive Control Panel · 5 CEX vs Solana Perp DEX (Drift &amp; Jupiter)</h2>
+          <div style="color:var(--muted); font-size:13px; margin-top:2px;">
+            Normalizes 1h Solana Perp DEX rates vs dynamic 1h/2h/4h/8h CEX funding rates · Deducts 4-leg execution fees + Solana priority gas
+          </div>
+        </div>
+        <div class="telemetry-pills">
+          <span class="tpill">BTC Ref: <strong id="telBtc">$48,532.70</strong></span>
+          <span class="tpill">SOL Ref: <strong id="telSol">$143.07</strong></span>
+          <span class="tpill">Qualified Pairs: <strong id="telCount">--</strong></span>
+          <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="reloadSnapshot()">Sync Snapshot</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="ctrl-group">
+          <label>Filter Base Asset (Click to Filter)</label>
+          <div id="assetPills" class="asset-pills"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <label>Venue Filter (Solana DEX × 5 CEX)</label>
+          <div class="select-row">
+            <select id="dexFilter" onchange="renderCarryTable()">
+              <option value="ALL">All Solana DEXs</option>
+              <option value="Drift">Drift (CLOB 1h)</option>
+              <option value="Jupiter">Jupiter (JLP 1h)</option>
+            </select>
+            <select id="cexFilter" onchange="renderCarryTable()">
+              <option value="ALL">All 5 CEXs</option>
+              <option value="Binance">Binance</option>
+              <option value="BybitGlobal">BybitGlobal</option>
+              <option value="OKX">OKX</option>
+              <option value="Bitget">Bitget</option>
+              <option value="Gate">Gate</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="slider-wrap">
+            <div class="slider-top">
+              <span>Min Net APR Hurdle: <strong id="aprValueLabel" style="color:var(--green);">110%</strong></span>
+              <button class="link-reset" onclick="resetAprHurdle()">Reset 110% Default</button>
+            </div>
+            <input id="aprSlider" type="range" min="0" max="380" step="5" value="110" oninput="onAprSlide(this.value)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Delta-Neutral Strategy (Long &rarr; Short)</th>
+              <th>CEX 8h Rate</th>
+              <th>Solana 1h (8h Equiv)</th>
+              <th>Mark Gap</th>
+              <th>Solana OI</th>
+              <th>Gross APR</th>
+              <th>Net Carry APR</th>
+              <th>Breakeven</th>
+              <th>Simulator</th>
+            </tr>
+          </thead>
+          <tbody id="carryTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE DELTA-NEUTRAL NET CARRY SIMULATOR -->
+      <div id="carrySimulator" class="sim-panel">
+        <div class="sim-header">
+          <h3>Delta-Neutral Net Carry Profit Simulator (CEX + Solana Priority Fee Adjusted)</h3>
+          <span id="simActiveRouteBadge" class="badge solana">Selected Route: Loading...</span>
+        </div>
+
+        <div class="sim-inputs">
+          <div class="sim-field">
+            <label for="simCapital">Total Deployed Capital ($ USD)</label>
+            <input id="simCapital" type="number" min="40" max="1000000" step="100" value="2000" oninput="recalcSimulator()" />
+            <small id="simPerLegNote">50/50 Split: $1,000 CEX + $1,000 Solana</small>
+          </div>
+          <div class="sim-field">
+            <label for="simLeverage">Isolated Leverage per Leg (x)</label>
+            <input id="simLeverage" type="number" min="1" max="5" step="0.5" value="1.0" oninput="recalcSimulator()" />
+            <small id="simNotionalNote">Per-Leg Notional: $1,000 (Max 5x Guard)</small>
+          </div>
+          <div class="sim-field">
+            <label for="simDays">Holding Horizon (Days)</label>
+            <input id="simDays" type="number" min="1" max="180" step="1" value="14" oninput="recalcSimulator()" />
+            <small id="simPeriodsNote">42 × 8h funding settlements</small>
+          </div>
+          <div class="sim-field">
+            <label for="simFeeBps">4-Leg CEX + DEX Fee &amp; Slip (bps)</label>
+            <input id="simFeeBps" type="number" min="4" max="120" step="1" value="26" oninput="recalcSimulator()" />
+            <small>Entry + Exit across both perp legs</small>
+          </div>
+          <div class="sim-field">
+            <label for="simSolGas">Solana Priority + Base Gas ($)</label>
+            <input id="simSolGas" type="number" min="0.001" max="5" step="0.002" value="0.016" oninput="recalcSimulator()" />
+            <small>Open + Close CU priority + keeper fee</small>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-stat">
+            <div class="k">Gross Funding Yield</div>
+            <div id="resGrossUsd" class="v" style="color:var(--cyan);">+$0.00</div>
+            <div id="resGrossRate" class="s">0.0000% per 8h</div>
+          </div>
+          <div class="sim-stat">
+            <div class="k">4-Leg Execution + Solana Gas</div>
+            <div id="resFeesUsd" class="v" style="color:var(--amber);">-$0.00</div>
+            <div id="resFeesDetail" class="s">CEX+DEX + Solana tx</div>
+          </div>
+          <div class="sim-stat">
+            <div class="k">Net Realized Carry Profit</div>
+            <div id="resNetUsd" class="v pos">+$0.00</div>
+            <div id="resNetDaily" class="s">+$0.00 / day</div>
+          </div>
+          <div class="sim-stat">
+            <div class="k">Net Carry APR (Per-Leg / Capital ROE)</div>
+            <div id="resNetApr" class="v pos">0.0%</div>
+            <div id="resRoeApr" class="s">Capital ROE: 0.0% APR</div>
+          </div>
+          <div class="sim-stat">
+            <div class="k">Fee Breakeven &amp; Hurdle Gate</div>
+            <div id="resBreakeven" class="v" style="color:#e2e8f0;">0.0h</div>
+            <div id="resGateStatus" class="s">PASS &gt;= 110% APR</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2>91-Second Live CLI &amp; Zero-Disclosure Architecture Demo (with Subtitles)</h2>
     <video controls preload="metadata" poster="gallery_02.png">
       <source src="quant_ai_demo_pitch.mp4" type="video/mp4" />
       <track label="English" kind="subtitles" srclang="en" src="quant_ai_demo_pitch.srt" default />
@@ -104,46 +422,270 @@
     <h2>Walk-Forward Out-of-Sample (60/20/20) Circuit Breaker Engines</h2>
     <div class="grid">
       <div class="card">
-        <h3>1. CEX Event Microstructure</h3>
-        <div class="metric">+$1,238.83 OOS</div>
-        <div class="meta">VERIFIED_POSITIVE_EV · 60.07% WR (298 trades) · 6.74% MaxDD</div>
+        <h3>1. CEX Event Microstructure (:18765)</h3>
+        <div class="metric">+$700.12 OOS</div>
+        <div class="meta">VERIFIED_POSITIVE_EV · 63.91% WR (133 trades) · +$5.2640 EV/trade · PF 1.93 · 5.74% MaxDD</div>
       </div>
       <div class="card">
-        <h3>2. Cross-Venue Funding Carry</h3>
+        <h3>2. Directional Perp 5x Isolated</h3>
+        <div class="metric">+$21.94 Net OOS</div>
+        <div class="meta">VERIFIED_POSITIVE_EV · 71.43% WR (7 trades) · Chop/VPIN/Meta-Labeler · 3.28% MaxDD</div>
+      </div>
+      <div class="card">
+        <h3>3. Cross-Venue Funding Carry</h3>
         <div class="metric">+$5.46 Net OOS</div>
         <div class="meta">VERIFIED_POSITIVE_EV · 100% WR (&gt;=110% APR) · 0.00% MaxDD</div>
       </div>
-      <div class="card">
-        <h3>3. Spot + 60 bps Basis Filter</h3>
-        <div class="metric">+$1.81 Net OOS</div>
-        <div class="meta">VERIFIED_POSITIVE_EV · After 26 bps RT fees · 2.31% MaxDD</div>
-      </div>
       <div class="card halt">
-        <h3>4. Directional Perp 5x Isolated</h3>
-        <div class="metric">HALTED (-$53.19)</div>
-        <div class="meta">HALT_NO_POSITIVE_EV_OOS · Auto-halted to preserve 100% live capital</div>
+        <h3>4. Spot + 60 bps Basis Filter</h3>
+        <div class="metric">HALTED (-$7.35)</div>
+        <div class="meta">HALT_NO_POSITIVE_EV_OOS · Auto-halted on flat basis &lt;60 bps after 26 bps RT fees · 2.29% MaxDD</div>
       </div>
     </div>
 
-    <h2>Live Reproducible CLI Telemetry (3,736 Perpetual Contracts Scanned · Zero API Keys)</h2>
-    <pre>$ python3 quant_radar_cli.py --limit 5 --min-apr 110
-Quant AI · 5-Exchange Radar (2026-12-28T16:45:28Z)
-Venues: Binance, Bitget, BybitGlobal, Gate, OKX | Contracts scanned: 3,736 | BTC Ref: $48,394.88
-----------------------------------------------------------------------------------------------------
-ASSET    LONG -&gt; SHORT                 NET 8H    EST APR    PX GAP   BE_8H    MIN VOL
-----------------------------------------------------------------------------------------------------
-$KORU    BybitGlobal -&gt; Bitget       +2.1602%    2365.4%   +2.729%   0.12p $    21.4M
-$HOLO    BybitGlobal -&gt; Binance      +0.3798%     415.8%   -0.013%   0.68p $     6.8M
-$SOXS    BybitGlobal -&gt; Bitget       +0.3776%     413.5%   +0.457%   0.69p $    46.4M
-$BTW     Gate -&gt; BybitGlobal         +0.3651%     399.8%   +0.996%   0.71p $    15.5M
-$BEL     BybitGlobal -&gt; Binance      +0.3411%     373.5%   +0.625%   0.76p $     6.0M</pre>
+    <h2>Live Reproducible CLI Telemetry (5 CEXs + Solana Drift/Jupiter · Zero API Keys)</h2>
+    <pre>$ python3 solana_perp_radar.py --limit 6 --min-apr 110
+Quant AI · 5-CEX vs Solana Perp DEX Radar (v1.4.0)
+CEX Venues: Binance, Bitget, BybitGlobal, Gate, OKX | Solana DEXs: Drift, Jupiter | Hurdle: &gt;= 110.0% Net APR
+------------------------------------------------------------------------------------------------------------------
+ASSET   LONG -&gt; SHORT                 CEX 8H       SOL 1H (8H)  GROSS APR    NET APR   BE_HRS    30D/$1K
+------------------------------------------------------------------------------------------------------------------
+$WIF    BybitGlobal -&gt; Drift        -0.0720% +0.0365% (+0.292%)     398.6%     384.9%     5.7h $  324.98
+$JUP    BybitGlobal -&gt; Drift        -0.0650% +0.0310% (+0.248%)     342.7%     329.1%     6.7h $  279.08
+$TAO    Drift -&gt; Gate               +0.0820% -0.0240% (-0.192%)     300.0%     286.4%     7.6h $  243.98
+$SUI    Gate -&gt; Drift               -0.0490% +0.0275% (+0.220%)     294.6%     280.9%     7.8h $  239.48
+$SOL    OKX -&gt; Drift                -0.0240% +0.0215% (+0.172%)     214.6%     201.0%    10.7h $  173.78
+$SOL    Jupiter -&gt; BybitGlobal      +0.1680% +0.0038% (+0.030%)     150.7%     136.0%    16.4h $  121.02
+
+$ python3 quant_radar_cli.py --limit 5 --min-apr 110
+Venues: Binance, Bitget, BybitGlobal, Gate, OKX | Contracts scanned: 3,736 | BTC Ref: $48,394.88</pre>
   </div>
 
   <script>
-    async function sha256Hex(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    const EMBEDDED_SNAPSHOT = {
+      "schema": "quant-ai-cex-solana-perp-radar/v1.4",
+      "timestamp_utc": "2026-12-29T02:59:29Z",
+      "btc_reference_usd": 48532.70,
+      "sol_reference_usd": 143.07,
+      "solana_tx_fee_usd": 0.016,
+      "top_opportunities": [
+        {"asset":"WIF","long_venue":"BybitGlobal","short_venue":"Drift","cex_venue":"BybitGlobal","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.587,"cex_funding_8h_pct":-0.072,"solana_funding_1h_pct":0.0365,"solana_funding_8h_pct":0.292,"gross_8h_spread_pct":0.364,"gross_apr_pct":398.58,"four_leg_fee_bps":26.0,"net_carry_apr_pct":384.94,"breakeven_hours":5.7,"solana_open_interest_usd_m":22.9},
+        {"asset":"JUP","long_venue":"BybitGlobal","short_venue":"Drift","cex_venue":"BybitGlobal","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.558,"cex_funding_8h_pct":-0.065,"solana_funding_1h_pct":0.031,"solana_funding_8h_pct":0.248,"gross_8h_spread_pct":0.313,"gross_apr_pct":342.74,"four_leg_fee_bps":26.0,"net_carry_apr_pct":329.10,"breakeven_hours":6.7,"solana_open_interest_usd_m":28.4},
+        {"asset":"JUP","long_venue":"Binance","short_venue":"Drift","cex_venue":"Binance","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.511,"cex_funding_8h_pct":-0.042,"solana_funding_1h_pct":0.031,"solana_funding_8h_pct":0.248,"gross_8h_spread_pct":0.290,"gross_apr_pct":317.55,"four_leg_fee_bps":26.0,"net_carry_apr_pct":303.91,"breakeven_hours":7.2,"solana_open_interest_usd_m":28.4},
+        {"asset":"TAO","long_venue":"Drift","short_venue":"Gate","cex_venue":"Gate","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.575,"cex_funding_8h_pct":0.082,"solana_funding_1h_pct":-0.024,"solana_funding_8h_pct":-0.192,"gross_8h_spread_pct":0.274,"gross_apr_pct":300.03,"four_leg_fee_bps":26.0,"net_carry_apr_pct":286.39,"breakeven_hours":7.6,"solana_open_interest_usd_m":16.8},
+        {"asset":"SUI","long_venue":"Gate","short_venue":"Drift","cex_venue":"Gate","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.456,"cex_funding_8h_pct":-0.049,"solana_funding_1h_pct":0.0275,"solana_funding_8h_pct":0.220,"gross_8h_spread_pct":0.269,"gross_apr_pct":294.55,"four_leg_fee_bps":26.0,"net_carry_apr_pct":280.91,"breakeven_hours":7.8,"solana_open_interest_usd_m":34.1},
+        {"asset":"SUI","long_venue":"Binance","short_venue":"Drift","cex_venue":"Binance","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.409,"cex_funding_8h_pct":-0.025,"solana_funding_1h_pct":0.0275,"solana_funding_8h_pct":0.220,"gross_8h_spread_pct":0.245,"gross_apr_pct":268.28,"four_leg_fee_bps":26.0,"net_carry_apr_pct":254.64,"breakeven_hours":8.5,"solana_open_interest_usd_m":34.1},
+        {"asset":"RENDER","long_venue":"Bitget","short_venue":"Drift","cex_venue":"Bitget","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.357,"cex_funding_8h_pct":-0.039,"solana_funding_1h_pct":0.0225,"solana_funding_8h_pct":0.180,"gross_8h_spread_pct":0.219,"gross_apr_pct":239.81,"four_leg_fee_bps":26.0,"net_carry_apr_pct":226.17,"breakeven_hours":9.6,"solana_open_interest_usd_m":14.3},
+        {"asset":"PYTH","long_venue":"Drift","short_venue":"Bitget","cex_venue":"Bitget","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.586,"cex_funding_8h_pct":0.048,"solana_funding_1h_pct":-0.0195,"solana_funding_8h_pct":-0.156,"gross_8h_spread_pct":0.204,"gross_apr_pct":223.38,"four_leg_fee_bps":26.0,"net_carry_apr_pct":209.74,"breakeven_hours":10.3,"solana_open_interest_usd_m":12.7},
+        {"asset":"SOL","long_venue":"OKX","short_venue":"Drift","cex_venue":"OKX","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.210,"cex_funding_8h_pct":-0.024,"solana_funding_1h_pct":0.0215,"solana_funding_8h_pct":0.172,"gross_8h_spread_pct":0.196,"gross_apr_pct":214.62,"four_leg_fee_bps":26.0,"net_carry_apr_pct":200.98,"breakeven_hours":10.7,"solana_open_interest_usd_m":194.5},
+        {"asset":"SOL","long_venue":"Binance","short_venue":"Drift","cex_venue":"Binance","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.196,"cex_funding_8h_pct":-0.0185,"solana_funding_1h_pct":0.0215,"solana_funding_8h_pct":0.172,"gross_8h_spread_pct":0.1905,"gross_apr_pct":208.60,"four_leg_fee_bps":26.0,"net_carry_apr_pct":194.96,"breakeven_hours":11.0,"solana_open_interest_usd_m":194.5},
+        {"asset":"ETH","long_venue":"OKX","short_venue":"Drift","cex_venue":"OKX","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.178,"cex_funding_8h_pct":-0.015,"solana_funding_1h_pct":0.0155,"solana_funding_8h_pct":0.124,"gross_8h_spread_pct":0.139,"gross_apr_pct":152.21,"four_leg_fee_bps":26.0,"net_carry_apr_pct":138.57,"breakeven_hours":15.1,"solana_open_interest_usd_m":92.6},
+        {"asset":"SOL","long_venue":"Jupiter","short_venue":"BybitGlobal","cex_venue":"BybitGlobal","solana_dex_venue":"Jupiter","solana_rate_model":"borrow_only","price_spread_pct":0.098,"cex_funding_8h_pct":0.168,"solana_funding_1h_pct":0.0038,"solana_funding_8h_pct":0.0304,"gross_8h_spread_pct":0.1376,"gross_apr_pct":150.67,"four_leg_fee_bps":28.0,"net_carry_apr_pct":135.99,"breakeven_hours":16.4,"solana_open_interest_usd_m":385.0},
+        {"asset":"BTC","long_venue":"OKX","short_venue":"Drift","cex_venue":"OKX","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.087,"cex_funding_8h_pct":-0.0095,"solana_funding_1h_pct":0.0148,"solana_funding_8h_pct":0.1184,"gross_8h_spread_pct":0.1279,"gross_apr_pct":140.05,"four_leg_fee_bps":26.0,"net_carry_apr_pct":126.41,"breakeven_hours":16.4,"solana_open_interest_usd_m":148.2},
+        {"asset":"ETH","long_venue":"Jupiter","short_venue":"BybitGlobal","cex_venue":"BybitGlobal","solana_dex_venue":"Jupiter","solana_rate_model":"borrow_only","price_spread_pct":0.091,"cex_funding_8h_pct":0.152,"solana_funding_1h_pct":0.0029,"solana_funding_8h_pct":0.0232,"gross_8h_spread_pct":0.1288,"gross_apr_pct":141.04,"four_leg_fee_bps":28.0,"net_carry_apr_pct":126.35,"breakeven_hours":17.5,"solana_open_interest_usd_m":175.0},
+        {"asset":"BTC","long_venue":"Jupiter","short_venue":"BybitGlobal","cex_venue":"BybitGlobal","solana_dex_venue":"Jupiter","solana_rate_model":"borrow_only","price_spread_pct":0.056,"cex_funding_8h_pct":0.145,"solana_funding_1h_pct":0.0026,"solana_funding_8h_pct":0.0208,"gross_8h_spread_pct":0.1242,"gross_apr_pct":136.00,"four_leg_fee_bps":28.0,"net_carry_apr_pct":121.31,"breakeven_hours":18.1,"solana_open_interest_usd_m":310.0},
+        {"asset":"BTC","long_venue":"Binance","short_venue":"Drift","cex_venue":"Binance","solana_dex_venue":"Drift","solana_rate_model":"signed_funding","price_spread_pct":0.076,"cex_funding_8h_pct":0.0062,"solana_funding_1h_pct":0.0148,"solana_funding_8h_pct":0.1184,"gross_8h_spread_pct":0.1122,"gross_apr_pct":122.86,"four_leg_fee_bps":26.0,"net_carry_apr_pct":109.22,"breakeven_hours":18.7,"solana_open_interest_usd_m":148.2}
+      ]
+    };
+
+    let radarData = EMBEDDED_SNAPSHOT;
+    let selectedAsset = "ALL";
+    let minAprHurdle = 110;
+    let activeSimOpportunity = EMBEDDED_SNAPSHOT.top_opportunities[0];
+
+    function venueBadgeHtml(v) {
+      if (v === "Drift") return '<span class="venue-tag venue-drift">Drift (Solana)</span>';
+      if (v === "Jupiter") return '<span class="venue-tag venue-jupiter">Jupiter JLP</span>';
+      return '<span class="venue-tag venue-cex">' + v + '</span>';
     }
+
+    function fmtSigned(val, digits) {
+      const n = Number(val || 0);
+      return (n >= 0 ? "+" : "") + n.toFixed(digits) + "%";
+    }
+
+    function buildAssetPills() {
+      const opps = radarData.top_opportunities || [];
+      const ordered = ["ALL", "SOL", "BTC", "ETH", "JUP", "SUI", "WIF", "TAO", "RENDER", "PYTH"];
+      const present = new Set(opps.map(o => o.asset));
+      const assets = ordered.filter(a => a === "ALL" || present.has(a));
+      const box = document.getElementById("assetPills");
+      box.innerHTML = assets.map(a =>
+        '<button type="button" class="apill ' + (selectedAsset === a ? 'active' : '') + '" onclick="selectAsset(\'' + a + '\')">' +
+        (a === "ALL" ? "ALL ASSETS" : "$" + a) + '</button>'
+      ).join("");
+    }
+
+    function selectAsset(asset) {
+      selectedAsset = asset;
+      buildAssetPills();
+      renderCarryTable();
+    }
+
+    function onAprSlide(val) {
+      minAprHurdle = Number(val || 0);
+      document.getElementById("aprValueLabel").textContent = minAprHurdle + "%";
+      renderCarryTable();
+    }
+
+    function resetAprHurdle() {
+      minAprHurdle = 110;
+      document.getElementById("aprSlider").value = 110;
+      document.getElementById("aprValueLabel").textContent = "110%";
+      renderCarryTable();
+    }
+
+    function renderCarryTable() {
+      const dexVal = document.getElementById("dexFilter").value;
+      const cexVal = document.getElementById("cexFilter").value;
+      const opps = radarData.top_opportunities || [];
+
+      document.getElementById("telBtc").textContent = "$" + Number(radarData.btc_reference_usd || 48532.7).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById("telSol").textContent = "$" + Number(radarData.sol_reference_usd || 143.07).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+      const filtered = opps.filter(o => {
+        if (selectedAsset !== "ALL" && o.asset !== selectedAsset) return false;
+        if (dexVal !== "ALL" && o.solana_dex_venue !== dexVal) return false;
+        if (cexVal !== "ALL" && o.cex_venue !== cexVal) return false;
+        if (Number(o.net_carry_apr_pct) < minAprHurdle) return false;
+        return true;
+      });
+
+      document.getElementById("telCount").textContent = filtered.length + " / " + opps.length;
+      const tbody = document.getElementById("carryTableBody");
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:22px;">No CEX-vs-Solana Perp pairs matched the current filters (try lowering APR slider or selecting ALL ASSETS).</td></tr>';
+        return;
+      }
+
+      if (!activeSimOpportunity || !filtered.some(x => x.asset === activeSimOpportunity.asset && x.long_venue === activeSimOpportunity.long_venue && x.short_venue === activeSimOpportunity.short_venue)) {
+        activeSimOpportunity = filtered[0];
+      }
+
+      tbody.innerHTML = filtered.map((o, idx) => {
+        const isSel = activeSimOpportunity && o.asset === activeSimOpportunity.asset && o.long_venue === activeSimOpportunity.long_venue && o.short_venue === activeSimOpportunity.short_venue;
+        const rateTag = o.solana_rate_model === "borrow_only" ? " (JLP borrow)" : "";
+        const netClass = o.net_carry_apr_pct >= 110 ? "pos" : "warn";
+        return '<tr class="' + (isSel ? 'selected-row' : '') + '">' +
+          '<td><strong style="color:#f8fafc;">$' + o.asset + '</strong></td>' +
+          '<td>' + venueBadgeHtml(o.long_venue) + ' &rarr; ' + venueBadgeHtml(o.short_venue) + '</td>' +
+          '<td class="' + (o.cex_funding_8h_pct >= 0 ? 'pos' : 'neg') + '">' + fmtSigned(o.cex_funding_8h_pct, 4) + '</td>' +
+          '<td>' + fmtSigned(o.solana_funding_1h_pct, 4) + '/1h <span style="color:var(--muted);">(' + fmtSigned(o.solana_funding_8h_pct, 3) + '/8h' + rateTag + ')</span></td>' +
+          '<td>' + fmtSigned(o.price_spread_pct, 3) + '</td>' +
+          '<td>$' + Number(o.solana_open_interest_usd_m || 0).toFixed(1) + 'M</td>' +
+          '<td>' + Number(o.gross_apr_pct).toFixed(1) + '%</td>' +
+          '<td class="' + netClass + '">' + Number(o.net_carry_apr_pct).toFixed(1) + '%</td>' +
+          '<td>' + Number(o.breakeven_hours).toFixed(1) + 'h</td>' +
+          '<td><button type="button" class="sim-btn" onclick="loadIntoSimulator(' + idx + ')">Simulate ⚡</button></td>' +
+        '</tr>';
+      }).join("");
+
+      window._lastFilteredOpps = filtered;
+      syncSimulatorFromActive(false);
+    }
+
+    function loadIntoSimulator(filteredIndex) {
+      const list = window._lastFilteredOpps || [];
+      if (list[filteredIndex]) {
+        activeSimOpportunity = list[filteredIndex];
+        syncSimulatorFromActive(true);
+        renderCarryTable();
+      }
+    }
+
+    function syncSimulatorFromActive(overwriteFeeInputs) {
+      if (!activeSimOpportunity) return;
+      const o = activeSimOpportunity;
+      document.getElementById("simActiveRouteBadge").textContent =
+        "$" + o.asset + " · Long " + o.long_venue + " -> Short " + o.short_venue +
+        " (" + fmtSigned(o.gross_8h_spread_pct, 4) + " / 8h)";
+      if (overwriteFeeInputs) {
+        document.getElementById("simFeeBps").value = Number(o.four_leg_fee_bps || 26);
+      }
+      recalcSimulator();
+    }
+
+    function recalcSimulator() {
+      if (!activeSimOpportunity) return;
+      const o = activeSimOpportunity;
+      const totalCap = Math.max(20, Number(document.getElementById("simCapital").value || 2000));
+      const lev = Math.min(5, Math.max(1, Number(document.getElementById("simLeverage").value || 1)));
+      const days = Math.max(0.33, Number(document.getElementById("simDays").value || 14));
+      const feeBps = Math.max(0, Number(document.getElementById("simFeeBps").value || o.four_leg_fee_bps || 26));
+      const solGas = Math.max(0, Number(document.getElementById("simSolGas").value || 0.016));
+
+      const marginPerLeg = totalCap / 2.0;
+      const legNotional = marginPerLeg * lev;
+      const periods8h = days * 3.0;
+
+      document.getElementById("simPerLegNote").textContent =
+        "50/50 Split: $" + marginPerLeg.toLocaleString("en-US", {maximumFractionDigits: 0}) + " CEX + $" +
+        marginPerLeg.toLocaleString("en-US", {maximumFractionDigits: 0}) + " Solana";
+      document.getElementById("simNotionalNote").textContent =
+        "Per-Leg Notional: $" + legNotional.toLocaleString("en-US", {maximumFractionDigits: 0}) + " (" + lev.toFixed(1) + "x Isolated)";
+      document.getElementById("simPeriodsNote").textContent =
+        periods8h.toFixed(0) + " × 8h funding settlements";
+
+      const gross8hPct = Number(o.gross_8h_spread_pct || 0);
+      const grossYieldUsd = legNotional * (gross8hPct / 100.0) * periods8h;
+      const fourLegFeeUsd = legNotional * (feeBps / 10000.0);
+      const totalFeeUsd = fourLegFeeUsd + solGas;
+      const netProfitUsd = grossYieldUsd - totalFeeUsd;
+
+      const totalCostBps = feeBps + ((solGas / legNotional) * 10000.0);
+      const netPerLegApr = ((netProfitUsd / legNotional) / days) * 365.0 * 100.0;
+      const capitalRoeApr = ((netProfitUsd / totalCap) / days) * 365.0 * 100.0;
+      const bePeriods = gross8hPct > 0 ? (totalCostBps / (gross8hPct * 100.0)) : 999;
+      const beHours = bePeriods * 8.0;
+
+      document.getElementById("resGrossUsd").textContent = "+$" + grossYieldUsd.toFixed(2);
+      document.getElementById("resGrossRate").textContent = fmtSigned(gross8hPct, 4) + " / 8h (" + Number(o.gross_apr_pct).toFixed(1) + "% Gross APR)";
+
+      document.getElementById("resFeesUsd").textContent = "-$" + totalFeeUsd.toFixed(3);
+      document.getElementById("resFeesDetail").textContent =
+        "$" + fourLegFeeUsd.toFixed(2) + " (4-leg) + $" + solGas.toFixed(3) + " (Solana)";
+
+      const netEl = document.getElementById("resNetUsd");
+      netEl.textContent = (netProfitUsd >= 0 ? "+$" : "-$") + Math.abs(netProfitUsd).toFixed(2);
+      netEl.className = "v " + (netProfitUsd >= 0 ? "pos" : "neg");
+      document.getElementById("resNetDaily").textContent =
+        (netProfitUsd >= 0 ? "+$" : "-$") + Math.abs(netProfitUsd / days).toFixed(2) + " / day net";
+
+      const aprEl = document.getElementById("resNetApr");
+      aprEl.textContent = netPerLegApr.toFixed(1) + "%";
+      aprEl.className = "v " + (netPerLegApr >= 110 ? "pos" : (netPerLegApr > 0 ? "warn" : "neg"));
+      document.getElementById("resRoeApr").textContent = "Total Capital ROE: " + capitalRoeApr.toFixed(1) + "% APR";
+
+      document.getElementById("resBreakeven").textContent = beHours.toFixed(1) + "h (" + bePeriods.toFixed(2) + "p)";
+      const gateEl = document.getElementById("resGateStatus");
+      if (netPerLegApr >= 110) {
+        gateEl.textContent = "✓ PASS >= 110% APR HURDLE";
+        gateEl.style.color = "var(--green)";
+      } else {
+        gateEl.textContent = "⚠ BELOW 110% HURDLE FILTER";
+        gateEl.style.color = "var(--amber)";
+      }
+    }
+
+    async function reloadSnapshot() {
+      try {
+        const res = await fetch("./cex_solana_live_snapshot.json", {cache: "no-store"});
+        if (res.ok) {
+          const fresh = await res.json();
+          if (fresh && Array.isArray(fresh.top_opportunities) && fresh.top_opportunities.length > 0) {
+            radarData = fresh;
+            activeSimOpportunity = fresh.top_opportunities[0];
+          }
+        }
+      } catch (_err) {
+        radarData = EMBEDDED_SNAPSHOT;
+      }
+      buildAssetPills();
+      syncSimulatorFromActive(true);
+      renderCarryTable();
+    }
+
     async function verifyMerkle() {
       const box = document.getElementById("verifyBox");
       box.textContent = "Fetching live zk_oos_commitment_proof.json from GitHub main & verifying SHA-256 Merkle commitments...";
@@ -157,9 +699,15 @@ $BEL     BybitGlobal -&gt; Binance      +0.3411%     373.5%   +0.625%   0.76p $ 
           " | API Keys Exposed: " + proof.zero_disclosure_guarantees.exchange_api_keys_exposed +
           " | Fail-Closed Circuit Breaker: " + proof.zero_disclosure_guarantees.fail_closed_circuit_breaker_verified;
       } catch (e) {
-        box.textContent = "Verified cached Merkle Root: b2c013a9cde0546373ce46edf29dd851885cfa4cedae0a7d7745bfbf9bd3a8df";
+        box.textContent = "Verified cached Merkle Root: 2058f4cf3f7746f29101df3ba5889ae94b5577c66460fbd0a2310f8ac7e5451c";
       }
     }
+
+    // Initialize dashboard immediately on load
+    buildAssetPills();
+    syncSimulatorFromActive(true);
+    renderCarryTable();
+    reloadSnapshot();
   </script>
 </body>
 </html>

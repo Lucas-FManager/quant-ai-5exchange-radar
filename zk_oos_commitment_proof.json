@@ -1,7 +1,7 @@
 {
   "schema": "quant-ai-zero-disclosure-oos-proof/v1",
-  "generated_at_utc": "2026-12-29T03:53:08Z",
-  "source_generated_at_utc": "2026-12-29T03:39:49Z",
+  "generated_at_utc": "2026-12-30T01:52:14Z",
+  "source_generated_at_utc": "2026-12-30T01:33:16Z",
   "walk_forward_split": {
     "train_ratio": 0.6,
     "val_ratio": 0.2,
@@ -15,7 +15,7 @@
     "btc_15m_aligned_bars": 3000,
     "btc_15m_data_source": "real_historical_klines_db",
     "funding_carry_intervals": 200,
-    "funding_carry_data_source": "deterministic_simulated"
+    "funding_carry_data_source": "real_multi_exchange_funding_history"
   },
   "zero_disclosure_guarantees": {
     "proprietary_alpha_weights_exposed": false,
@@ -23,7 +23,7 @@
     "withdrawal_permissions_enabled": false,
     "fail_closed_circuit_breaker_verified": true
   },
-  "merkle_root_sha256": "2058f4cf3f7746f29101df3ba5889ae94b5577c66460fbd0a2310f8ac7e5451c",
+  "merkle_root_sha256": "929ae8bdeb53d79be4cd03d61fc04faeae6d2ef20b2955d836859c80b259abf0",
   "engines": {
     "prediction_cex": {
       "status": "VERIFIED_POSITIVE_EV",
@@ -62,13 +62,13 @@
         "val_end": 2400,
         "total_bars": 3000
       },
-      "private_params_sha256_commitment": "5ceea0de5bc880a283378e7db3c82b715493d9bc318aa976bee2056d949e62f2",
+      "private_params_sha256_commitment": "754fbb9b5730af6400faa51f17006d032844a8f7ea630d72fd2bafbdb984bb8d",
       "public_oos_metrics": {
-        "trades": 14,
-        "win_rate_pct": 42.86,
-        "net_pnl_usdt": -7.3478,
-        "ev_per_trade_usdt": -0.524845,
-        "max_drawdown_pct": 2.2934,
+        "trades": 11,
+        "win_rate_pct": 45.45,
+        "net_pnl_usdt": -1.2128,
+        "ev_per_trade_usdt": -0.110257,
+        "max_drawdown_pct": 1.3175,
         "positive_ev": false
       },
       "public_safety_invariants": {
@@ -76,7 +76,7 @@
         "slippage_bps_per_side": 3.0,
         "min_basis_carry_bps": 60.0
       },
-      "leaf_sha256": "efb5d40b9e88e576b2aad7886c844feb9aadf698827aeef4ba2773a2c83a4aa5"
+      "leaf_sha256": "122a5a8aa4ec21c0fbdcc8a5324d86ba6179c372193ee3fb207b5da7efa306aa"
     },
     "futures_engine_a": {
       "status": "VERIFIED_POSITIVE_EV",
@@ -110,26 +110,26 @@
     },
     "futures_engine_b": {
       "status": "VERIFIED_POSITIVE_EV",
-      "data_source": "deterministic_simulated",
+      "data_source": "real_multi_exchange_funding_history",
       "split": {
         "train_end": 120,
         "val_end": 160,
         "total_bars": 200
       },
-      "private_params_sha256_commitment": "bf9165088165441b7f64dd2562072a6f91a2d1dadca73ee59e2b4166bc0f796e",
+      "private_params_sha256_commitment": "1b57855dd5786ffbb6d75ca8eca9fa6b2c770390d3daf49930f6ee995e7361a9",
       "public_oos_metrics": {
         "trades": 3,
-        "win_rate_pct": 100.0,
-        "net_pnl_usdt": 5.4577,
-        "ev_per_trade_usdt": 1.819245,
-        "max_drawdown_pct": 0.0,
+        "win_rate_pct": 33.33,
+        "net_pnl_usdt": 2.7951,
+        "ev_per_trade_usdt": 0.931708,
+        "max_drawdown_pct": 0.1325,
         "positive_ev": true
       },
       "public_safety_invariants": {
         "hurdle_apr_pct": 110.0,
         "fee_4leg_bps": 26.0
       },
-      "leaf_sha256": "5732a07945a34a5efe0219261dd7b43a520826a13e35f1ccebb641cfcd6c1a56"
+      "leaf_sha256": "60e5e688037d3001bf255fec50d4d4502e3465052c1942f9f242f38663218965"
     }
   }
 }

@@ -182,7 +182,7 @@ contract ZeroDisclosureOOSVerifier is IZamaFHEVerifier {
         uint24 embeddedChainId = (uint24(uint8(rawHandle[28])) << 16)
             | (uint24(uint8(rawHandle[29])) << 8)
             | uint24(uint8(rawHandle[30]));
-        if (embeddedChainId != uint24(BSC_TESTNET_CHAIN_ID)) {
+        if (uint256(embeddedChainId) != BSC_TESTNET_CHAIN_ID) {
             return false;
         }
         return rawHandle[31] == expectedType;

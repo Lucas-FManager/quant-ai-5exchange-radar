@@ -1,0 +1,352 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "schemaVersion": "1.0.0",
+  "name": "Quant AI · 5-Exchange Microstructure & Multi-Adapter MCP Agent",
+  "handle": "quant-ai-5exchange-radar",
+  "version": "1.5.0",
+  "description": "Autonomous quantitative market intelligence & multi-exchange funding arbitrage MCP agent (Binance, Bybit Global, OKX V5, Bitget UEX, Gate.io + Solana Perp DEX Drift/Jupiter) supporting Coinbase x402 USDC micropayments on Base, ERC-8021 Builder Codes, and Fail-Closed Walk-Forward OOS verification.",
+  "repository": "https://github.com/Lucas-FManager/quant-ai-5exchange-radar",
+  "publicDiscoveryUrls": {
+    "staticHttpsAgentCard": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/.well-known/agent-card.json",
+    "interactiveWebShowcase": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/"
+  },
+  "services": [
+    {
+      "protocol": "MCP",
+      "protocolVersion": "2024-11-05",
+      "transport": "streamable-http",
+      "url": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/mcp"
+    },
+    {
+      "protocol": "x402",
+      "version": 1,
+      "pricingUrl": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/mcp/x402/pricing",
+      "paymentUrl": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/mcp"
+    },
+    {
+      "protocol": "ERC-8004",
+      "discoveryUrl": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/.well-known/agent-card.json",
+      "publicHttpsMirror": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/.well-known/agent-card.json"
+    }
+  ],
+  "adapters": [
+    "bitget",
+    "binance",
+    "okx",
+    "bybit",
+    "gate",
+    "web3",
+    "solana_perp"
+  ],
+  "capabilities": [
+    "binance_get_cex_prediction_snapshot",
+    "binance_scan_spot_perp_basis",
+    "bitget_get_market_and_rstocks",
+    "bybit_get_linear_funding",
+    "core_audit_opportunity_ev",
+    "core_bus_snapshot",
+    "core_scan_5exchange_funding",
+    "core_score_q1_2027_target",
+    "gate_get_usdt_futures",
+    "get_5exchange_microstructure",
+    "get_bitget_uta_market_and_rstocks",
+    "okx_scan_swap_funding",
+    "privacy_verify_zero_disclosure_oos",
+    "quant_evaluate_3directions",
+    "quant_get_oos_verification_report",
+    "quant_run_walkforward_verification",
+    "scan_defillama_zero_il_yields",
+    "scan_funding_rate_arbitrage",
+    "solana_compare_cex_vs_dex_carry",
+    "solana_get_drift_dlob_l2",
+    "solana_get_perp_markets",
+    "web3_get_q1_2027_arenas",
+    "web3_scan_defillama_yields"
+  ],
+  "supportedTrustModels": [
+    "zero-disclosure-merkle-oos",
+    "x402-payment-receipt-reputation",
+    "fail-closed-circuit-breaker",
+    "eip3009-base-rpc-verified"
+  ],
+  "identity": {
+    "standard": "ERC-8004",
+    "agentServer": "quant-ai-core-mcp",
+    "baseBuilderCode": "quant_ai_mcp",
+    "erc8021DataSuffix": "0x7175616e745f61695f6d63700c0080218021802180218021802180218021",
+    "walletIsolation": "STRICT_SEPARATION_ZERO_CEX_LINK"
+  },
+  "reputation": {
+    "registryModel": "ERC-8004-Reputation-Compatible",
+    "receiptHeader": "X-PAYMENT-RESPONSE",
+    "feedbackProofFormat": "x402-eip3009-settlement-receipt"
+  },
+  "validation": {
+    "registryModel": "ERC-8004-Validation-ZeroDisclosure-OOS",
+    "zeroDisclosureOosProof": {
+      "schema": "quant-ai-zero-disclosure-oos-proof/v1",
+      "merkleRootSha256": "929ae8bdeb53d79be4cd03d61fc04faeae6d2ef20b2955d836859c80b259abf0",
+      "walkForwardSplit": {
+        "train_ratio": 0.6,
+        "val_ratio": 0.2,
+        "oos_ratio": 0.2,
+        "strict_causal_anti_lookahead": true,
+        "meta_labeler_fit_split": "TRAIN_60PCT_ONLY"
+      },
+      "zeroDisclosureGuarantees": {
+        "proprietary_alpha_weights_exposed": false,
+        "exchange_api_keys_exposed": false,
+        "withdrawal_permissions_enabled": false,
+        "fail_closed_circuit_breaker_verified": true
+      },
+      "engines": {
+        "prediction_cex": {
+          "status": "VERIFIED_POSITIVE_EV",
+          "leafSha256": "20e837be05839b6e6ea72a2037c42ac605b8f6559b3afe7daca47e79946d5027",
+          "positiveEv": true
+        },
+        "spot": {
+          "status": "HALT_NO_POSITIVE_EV_OOS",
+          "leafSha256": "122a5a8aa4ec21c0fbdcc8a5324d86ba6179c372193ee3fb207b5da7efa306aa",
+          "positiveEv": false
+        },
+        "futures_engine_a": {
+          "status": "VERIFIED_POSITIVE_EV",
+          "leafSha256": "d257f5639f5c8958cb5151b8de036bb80541e0adde4fc138600d61fa7703be36",
+          "positiveEv": true
+        },
+        "futures_engine_b": {
+          "status": "VERIFIED_POSITIVE_EV",
+          "leafSha256": "60e5e688037d3001bf255fec50d4d4502e3465052c1942f9f242f38663218965",
+          "positiveEv": true
+        }
+      }
+    },
+    "onchainEip3009Verification": {
+      "supportedSelectors": {
+        "name": "0x06fdde03",
+        "version": "0x54fd4d50",
+        "DOMAIN_SEPARATOR": "0x3644e515",
+        "authorizationState": "0xe94a0102",
+        "transferWithAuthorization": "0xe3ee160e"
+      },
+      "baseMainnetRpc": "https://mainnet.base.org",
+      "baseSepoliaRpc": "https://sepolia.base.org",
+      "verifiedSnapshots": {
+        "base": {
+          "chainId": 8453,
+          "usdcContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "tokenName": "USD Coin",
+          "tokenVersion": "2",
+          "domainSeparator": "0x02fa7265e7c5d81118673727957699e4d68f74cd74b7db77da710fe8a2c7834f",
+          "verifiedBlockNumber": 77016022
+        },
+        "base-sepolia": {
+          "chainId": 84532,
+          "usdcContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "tokenName": "USDC",
+          "tokenVersion": "2",
+          "domainSeparator": "0x71f17a3b2ff373b803d70a5a07c046c1a2bc8e89c09ef722fcb047abe94c9818",
+          "verifiedBlockNumber": 78358567
+        }
+      }
+    },
+    "safetyInvariants": {
+      "predictionVenuePolicy": "BINANCE_CEX_ONLY_18765",
+      "forbiddenPredictionVenues": [
+        "POLYMARKET",
+        "ONCHAIN_PREDICTION_MARKETS"
+      ],
+      "negativeEvWashVolumeTrapsBlocked": true,
+      "apiWithdrawalPermissionsEnabled": false,
+      "publicX402WriteToolsAllowed": false
+    }
+  },
+  "paymentAddresses": {
+    "evm": "0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE",
+    "base": "0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE",
+    "baseSepolia": "0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE",
+    "solana": "AQ5RKHgNyzpet64NZwCkywQ7Ai4EteYHF8PnWdr9Mdv9"
+  },
+  "x402": {
+    "x402Version": 1,
+    "scheme": "exact",
+    "enabledByDefault": true,
+    "onDemandHeader": "X-Require-x402: 1",
+    "payTo": "0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE",
+    "builderCode": "quant_ai_mcp",
+    "erc8021DataSuffix": "0x7175616e745f61695f6d63700c0080218021802180218021802180218021",
+    "defaultAmountAtomic": "5000",
+    "defaultPriceUsdc": "0.005",
+    "networks": [
+      {
+        "network": "base",
+        "caip2": "eip155:8453",
+        "chain_id": 8453,
+        "usdc_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "token_name": "USD Coin",
+        "token_version": "2",
+        "is_testnet": false,
+        "rpc_url": "https://mainnet.base.org",
+        "rpc_urls": [
+          "https://mainnet.base.org",
+          "https://base-rpc.publicnode.com"
+        ]
+      },
+      {
+        "network": "base-sepolia",
+        "caip2": "eip155:84532",
+        "chain_id": 84532,
+        "usdc_asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "token_name": "USDC",
+        "token_version": "2",
+        "is_testnet": true,
+        "rpc_url": "https://sepolia.base.org",
+        "rpc_urls": [
+          "https://sepolia.base.org",
+          "https://base-sepolia-rpc.publicnode.com"
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "tool": "binance_get_cex_prediction_snapshot",
+        "amountAtomic": "8000",
+        "priceUsdc": "0.008",
+        "readOnly": true
+      },
+      {
+        "tool": "binance_scan_spot_perp_basis",
+        "amountAtomic": "8000",
+        "priceUsdc": "0.008",
+        "readOnly": true
+      },
+      {
+        "tool": "bitget_get_market_and_rstocks",
+        "amountAtomic": "6000",
+        "priceUsdc": "0.006",
+        "readOnly": true
+      },
+      {
+        "tool": "bybit_get_linear_funding",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "core_audit_opportunity_ev",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "core_bus_snapshot",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "core_scan_5exchange_funding",
+        "amountAtomic": "10000",
+        "priceUsdc": "0.01",
+        "readOnly": true
+      },
+      {
+        "tool": "core_score_q1_2027_target",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "gate_get_usdt_futures",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "get_5exchange_microstructure",
+        "amountAtomic": "6000",
+        "priceUsdc": "0.006",
+        "readOnly": true
+      },
+      {
+        "tool": "get_bitget_uta_market_and_rstocks",
+        "amountAtomic": "6000",
+        "priceUsdc": "0.006",
+        "readOnly": true
+      },
+      {
+        "tool": "okx_scan_swap_funding",
+        "amountAtomic": "6000",
+        "priceUsdc": "0.006",
+        "readOnly": true
+      },
+      {
+        "tool": "privacy_verify_zero_disclosure_oos",
+        "amountAtomic": "8000",
+        "priceUsdc": "0.008",
+        "readOnly": true
+      },
+      {
+        "tool": "quant_evaluate_3directions",
+        "amountAtomic": "10000",
+        "priceUsdc": "0.01",
+        "readOnly": true
+      },
+      {
+        "tool": "quant_get_oos_verification_report",
+        "amountAtomic": "8000",
+        "priceUsdc": "0.008",
+        "readOnly": true
+      },
+      {
+        "tool": "quant_run_walkforward_verification",
+        "amountAtomic": "10000",
+        "priceUsdc": "0.01",
+        "readOnly": true
+      },
+      {
+        "tool": "scan_defillama_zero_il_yields",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "scan_funding_rate_arbitrage",
+        "amountAtomic": "10000",
+        "priceUsdc": "0.01",
+        "readOnly": true
+      },
+      {
+        "tool": "solana_compare_cex_vs_dex_carry",
+        "amountAtomic": "10000",
+        "priceUsdc": "0.01",
+        "readOnly": true
+      },
+      {
+        "tool": "solana_get_drift_dlob_l2",
+        "amountAtomic": "6000",
+        "priceUsdc": "0.006",
+        "readOnly": true
+      },
+      {
+        "tool": "solana_get_perp_markets",
+        "amountAtomic": "6000",
+        "priceUsdc": "0.006",
+        "readOnly": true
+      },
+      {
+        "tool": "web3_get_q1_2027_arenas",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "web3_scan_defillama_yields",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      }
+    ]
+  }
+}

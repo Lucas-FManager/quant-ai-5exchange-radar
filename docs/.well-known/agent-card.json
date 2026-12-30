@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "name": "Quant AI · 5-Exchange Microstructure & Multi-Adapter MCP Agent",
   "handle": "quant-ai-5exchange-radar",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Autonomous quantitative market intelligence & multi-exchange funding arbitrage MCP agent (Binance, Bybit Global, OKX V5, Bitget UEX, Gate.io + Solana Perp DEX Drift/Jupiter) supporting Coinbase x402 USDC micropayments on Base, ERC-8021 Builder Codes, and Fail-Closed Walk-Forward OOS verification.",
   "repository": "https://github.com/Lucas-FManager/quant-ai-5exchange-radar",
   "publicDiscoveryUrls": {
@@ -44,7 +44,10 @@
     "bitget_get_market_and_rstocks",
     "bybit_get_linear_funding",
     "core_audit_opportunity_ev",
+    "core_build_jupiter_monetized_swap",
+    "core_build_lifi_monetized_bridge",
     "core_bus_snapshot",
+    "core_get_developer_fee_manifest",
     "core_scan_5exchange_funding",
     "core_score_q1_2027_target",
     "gate_get_usdt_futures",
@@ -240,7 +243,25 @@
         "readOnly": true
       },
       {
+        "tool": "core_build_jupiter_monetized_swap",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "core_build_lifi_monetized_bridge",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
         "tool": "core_bus_snapshot",
+        "amountAtomic": "5000",
+        "priceUsdc": "0.005",
+        "readOnly": true
+      },
+      {
+        "tool": "core_get_developer_fee_manifest",
         "amountAtomic": "5000",
         "priceUsdc": "0.005",
         "readOnly": true

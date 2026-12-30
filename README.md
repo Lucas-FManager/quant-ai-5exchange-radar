@@ -1,4 +1,4 @@
-# Quant AI · 5-Exchange × Solana Perp DEX Microstructure, Zero-Disclosure Privacy & x402 MCP Agent (v1.5.0)
+# Quant AI · 5-Exchange × Solana Perp DEX Microstructure, Zero-Disclosure Privacy, x402 MCP & Fee-Routing SDK (v1.6.0)
 
 Real-time multi-exchange quantitative market scanner, **5-CEX × Solana Perpetual DEX (Drift & Jupiter `$610.8M` JLP) normalized funding carry engine**, **Solc 0.8.24 compiled Zama FHE + Nym Mixnet Zero-Disclosure OOS Verifier validated live on BNB Smart Chain Testnet (`ChainID 97`)**, and **Coinbase Base `x402` / static HTTPS `ERC-8004` / `ERC-8021` composable MCP agent toolkit** built purely on zero-dependency Python 3.9+ `stdlib`.
 
@@ -10,7 +10,16 @@ Real-time multi-exchange quantitative market scanner, **5-CEX × Solana Perpetua
 
 ---
 
-## What's New in v1.5.0
+## What's New in v1.6.0
+
+- **4-Rail Zero-Custody Developer Fee-Routing SDK (`developer_fee_router.py`)**: Permissionless & opt-in monetization helpers built with 100% Python stdlib (`0` private keys, `read_only=True`):
+  1. **Solana Jupiter Swap API v2 (`platformFeeBps`)** clamped `[0, 100]` bps with fail-closed EV margin gating (`expected_alpha_bps > platform_fee_bps + slippage_bps`).
+  2. **LI.FI Cross-Chain Aggregator (`integrator` + `fee`)** clamped `[0.0, 0.01]` across EVM & Solana routes.
+  3. **Coinbase Base `ERC-8021` Schema `0x00` Builder Code** calldata suffix encoder (`0x8021...8021`).
+  4. **Opt-in Multi-CEX API Broker / Agent TradeKit Headers** (`X-CHANNEL-API-CODE` Bitget, 1–16 char `tag` OKX V5, `Referer` Bybit, `X-MBX-API-BROKER-ID` Binance Link).
+- **3 New Read-Only x402-Enabled MCP Tools (`29` total tools)**: `core_build_jupiter_monetized_swap`, `core_build_lifi_monetized_bridge`, and `core_get_developer_fee_manifest` (`0.005 USDC` per call via x402).
+
+## Previous Milestones (v1.5.0)
 
 1. **Solc 0.8.24 Bytecode & Live BSC Testnet (`ChainID 97`) On-Chain Simulation (`privacy_zama_nym_verifier.py --verify-bsc-rpc`)**:
    - Compiled `ZeroDisclosureOOSVerifier.sol` with **`Solc 0.8.24`** (`evm_version=paris, optimizer_runs=200`, `0` warnings) producing **`5,757 bytes` Deployed Runtime Bytecode** and **`6,103 bytes` Creation Bytecode** (`CREATE`: `0xB5fD47D103ca6AFa77B32867dBc52342F62200fe`, `CREATE2`: `0xa8C77D001BA7529cA8417811D114ec710A01C3d0`).

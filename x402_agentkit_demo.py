@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Zero-Dependency Coinbase Base AgentKit + x402 + ERC-8004 + ERC-8021 Demo (`v1.5.0`).
+"""Standalone Zero-Dependency Coinbase Base AgentKit + x402 + ERC-8004 + ERC-8021 Demo (`v1.6.0`).
 
 Demonstrates the complete Agent-to-Agent (A2A) micropayment & discovery lifecycle
 in < 25 ms offline (or with live Base Mainnet & Base Sepolia JSON-RPC verification via
@@ -470,7 +470,7 @@ class _DemoX402Handler(BaseHTTPRequestHandler):
                 {
                     "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
                     "name": "Quant AI · 5-Exchange Microstructure & Multi-Adapter MCP Agent",
-                    "version": "1.5.0",
+                    "version": "1.6.0",
                     "publicDiscoveryUrls": {"staticHttpsAgentCard": STATIC_HTTPS_AGENT_CARD},
                     "services": [
                         {"protocol": "MCP", "protocolVersion": "2024-11-05", "url": f"{base_url}/mcp"},
@@ -707,7 +707,7 @@ def run_agent_to_agent_lifecycle(
                 and replay_error_code == "NONCE_REPLAY_DETECTED"
                 and rpc_ok
             ),
-            "version": "1.5.0",
+            "version": "1.6.0",
             "elapsed_ms": elapsed_ms,
             "step1_erc8004_discovery": {
                 "type": agent_card["type"],
@@ -750,7 +750,7 @@ def run_agent_to_agent_lifecycle(
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Coinbase Base AgentKit + x402 + ERC-8004 + ERC-8021 Agent-to-Agent MCP Demo (v1.5.0)"
+        description="Coinbase Base AgentKit + x402 + ERC-8004 + ERC-8021 Agent-to-Agent MCP Demo (v1.6.0)"
     )
     parser.add_argument("--network", choices=["base", "base-sepolia"], default="base")
     parser.add_argument("--builder-code", default=DEFAULT_BUILDER_CODE)
@@ -781,7 +781,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     top = s4["quant5ExchangeSpreads"]["top_spreads"][0]
 
     print("=" * 86)
-    print("QUANT AI v1.5.0 · BASE AGENTKIT x402 + ERC-8004 + ERC-8021 END-TO-END VERIFICATION")
+    print("QUANT AI v1.6.0 · BASE AGENTKIT x402 + ERC-8004 + ERC-8021 END-TO-END VERIFICATION")
     print("=" * 86)
     print(f"[1/5] ERC-8004 Discovery   : {s1['type']}")
     print(f"      Static HTTPS Mirror  : {s1['staticHttpsAgentCard']}")

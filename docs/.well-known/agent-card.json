@@ -75,8 +75,8 @@
   "identity": {
     "standard": "ERC-8004",
     "agentServer": "quant-ai-core-mcp",
-    "baseBuilderCode": "quant_ai_mcp",
-    "erc8021DataSuffix": "0x7175616e745f61695f6d63700c0080218021802180218021802180218021",
+    "baseBuilderCode": "bc_eethn25a",
+    "erc8021DataSuffix": "0x62635f656574686e3235610b0080218021802180218021802180218021",
     "walletIsolation": "STRICT_SEPARATION_ZERO_CEX_LINK"
   },
   "reputation": {
@@ -177,8 +177,8 @@
     "enabledByDefault": true,
     "onDemandHeader": "X-Require-x402: 1",
     "payTo": "0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE",
-    "builderCode": "quant_ai_mcp",
-    "erc8021DataSuffix": "0x7175616e745f61695f6d63700c0080218021802180218021802180218021",
+    "builderCode": "bc_eethn25a",
+    "erc8021DataSuffix": "0x62635f656574686e3235610b0080218021802180218021802180218021",
     "defaultAmountAtomic": "5000",
     "defaultPriceUsdc": "0.005",
     "networks": [

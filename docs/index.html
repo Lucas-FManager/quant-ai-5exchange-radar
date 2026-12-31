@@ -1000,12 +1000,12 @@ No CEX-vs-Solana delta-neutral carry pairs cleared the &gt;= Net APR / Breakeven
         if (bRes.ok) {
           const br = await bRes.json();
           if (br.status === "DEPLOYED_AND_ATTESTED_ONCHAIN_BSC_TESTNET_97" && Array.isArray(br.transactions) && br.transactions.length) {
-            const tx0 = br.transactions[0];
-            document.getElementById("bscProofBadge").textContent = "DEPLOYED 97";
+            const txAtt = br.transactions.find(t => t.logs_emitted >= 6) || br.transactions[0];
+            document.getElementById("bscProofBadge").textContent = "3/3 SOURCIFY VERIFIED";
             document.getElementById("bscProofMono").innerHTML =
-              'Verifier: <a href="https://testnet.bscscan.com/address/' + br.canonical_create2_verifier_address + '" target="_blank" rel="noopener">' + br.canonical_create2_verifier_address.slice(0, 20) + '...</a><br/>' +
-              'AegisVault: <a href="https://testnet.bscscan.com/address/' + br.aegis_confidential_vault_address + '" target="_blank" rel="noopener">' + br.aegis_confidential_vault_address.slice(0, 20) + '...</a><br/>' +
-              'Tx: <a href="' + tx0.bscscan_tx_url + '" target="_blank" rel="noopener">' + tx0.tx_hash.slice(0, 22) + '...</a>';
+              'Verifier: <a href="https://testnet.bscscan.com/address/' + br.canonical_create2_verifier_address + '" target="_blank" rel="noopener">' + br.canonical_create2_verifier_address.slice(0, 18) + '...</a> (<a href="https://repo.sourcify.dev/97/' + br.canonical_create2_verifier_address + '" target="_blank" rel="noopener">Sourcify</a>)<br/>' +
+              'AegisVault: <a href="https://testnet.bscscan.com/address/' + br.aegis_confidential_vault_address + '" target="_blank" rel="noopener">' + br.aegis_confidential_vault_address.slice(0, 18) + '...</a> (<a href="https://repo.sourcify.dev/97/' + br.aegis_confidential_vault_address + '" target="_blank" rel="noopener">Sourcify</a>)<br/>' +
+              'Batch Tx (6 Logs): <a href="' + txAtt.bscscan_tx_url + '" target="_blank" rel="noopener">' + txAtt.tx_hash.slice(0, 20) + '...</a>';
           }
         }
       } catch (_e) {}

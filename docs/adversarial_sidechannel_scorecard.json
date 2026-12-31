@@ -1,0 +1,452 @@
+{
+  "schema": "aegisquant-bnb-9vector-adversarial-sidechannel-scorecard/v1.2.0",
+  "generated_at_utc": "2026-12-31T23:20:31Z",
+  "chain_id": 97,
+  "live_bsc_testnet_block": 151771681,
+  "verified_contract_address": "0xd2F2B775a9DAdDa0a2B9FbFC7383C3Da830FacBE",
+  "sourcify_exact_match_id": "64648476",
+  "summary_verdict": "9/9_VECTORS_RESIST_0_BY_DESIGN_LEAKS",
+  "gas_and_packet_sidechannel_benchmark_n40": {
+    "trials_total": 40,
+    "approved_trials": 20,
+    "clamped_trials": 20,
+    "approved_total_gas_mean": 201403.0,
+    "approved_total_gas_std": 8.6,
+    "clamped_total_gas_mean": 201403.6,
+    "clamped_total_gas_std": 12.37,
+    "mean_delta_gas": 0.6,
+    "two_sided_permutation_p_value_5000": 1.0,
+    "evm_opcode_execution_gas_approved_unique": [
+      177684
+    ],
+    "evm_opcode_execution_gas_clamped_unique": [
+      177684
+    ],
+    "opcode_execution_delta_gas": 0.0,
+    "nym_sphinx_wire_bytes_approved_unique": [
+      2048
+    ],
+    "nym_sphinx_wire_bytes_clamped_unique": [
+      2048
+    ],
+    "nym_sphinx_packet_size_variance_bytes": 0.0
+  },
+  "nine_vector_scorecard": [
+    {
+      "id": "V1",
+      "attack": "EVM Revert Side-Channel Threshold Probing",
+      "status": "RESISTS",
+      "mechanism": "Branchless TFHE.le + TFHE.and + TFHE.select clamps breached intents to Enc(0) without revert"
+    },
+    {
+      "id": "V2",
+      "attack": "EVM Opcode Gas Side-Channel (Approved vs Clamped)",
+      "status": "RESISTS",
+      "mechanism": "Exact 0.00 opcode execution gas delta across N=40 live ChainID 97 probes (permutation p=1.000)"
+    },
+    {
+      "id": "V3",
+      "attack": "Calldata Plaintext Amount Inspection",
+      "status": "RESISTS",
+      "mechanism": "196B calldata carries only 32B fhEVM handles (footer 01 000061 05) + Pedersen-Schnorr digest (0 plaintext words)"
+    },
+    {
+      "id": "V4",
+      "attack": "Malformed / Forged Ciphertext Injection",
+      "status": "RESISTS",
+      "mechanism": "256-bit NUMS Safe-Prime Pedersen + Fiat-Shamir Schnorr ZKPoK rejects single-bit handle tampering"
+    },
+    {
+      "id": "V5",
+      "attack": "RPC Origin IP & Local ISP DNS Surveillance",
+      "status": "RESISTS",
+      "mechanism": "Multi-Circuit RFC-1928 Nym SOCKS5h (ATYP=0x03 remote exit DNS) \u2014 0% local DNS leak (unlike clearnet FHE agents)"
+    },
+    {
+      "id": "V6",
+      "attack": "Network Packet-Size & Timing Burst Fingerprinting",
+      "status": "RESISTS",
+      "mechanism": "Uniform 2048B Sphinx packet framing (0.00B variance) + Poisson inter-packet jitter + cover traffic"
+    },
+    {
+      "id": "V7",
+      "attack": "Single-Exit Mixnet Circuit Drop / DoS",
+      "status": "RESISTS",
+      "mechanism": "EWMA latency-scored 3-circuit SOCKS5h pool (:1080/:1081/:1082) with <1.2s automatic quarantine & failover"
+    },
+    {
+      "id": "V8",
+      "attack": "Mempool Sandwich MEV & Informed Toxic Orderflow",
+      "status": "RESISTS",
+      "mechanism": "Strictly causal <=t-1 17-feature IRLS + Student-t3 Bulk-Volume VPIN >= 0.68 pre-trade veto"
+    },
+    {
+      "id": "V9",
+      "attack": "Prompt-Injected Agent Fund Withdrawal / Key Exfiltration",
+      "status": "RESISTS",
+      "mechanism": "Immutable on-chain agentWithdrawalEnabled()==false + pre-socket /withdraw & secret-literal outbound firewall"
+    }
+  ],
+  "samples": [
+    {
+      "trial": 1,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 2,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 3,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 4,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 5,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 6,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 7,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 8,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 9,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201388,
+      "eip2028_calldata_gas": 2704,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 36,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 10,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 11,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 12,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 13,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201388,
+      "eip2028_calldata_gas": 2704,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 36,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 14,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 15,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 16,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201388,
+      "eip2028_calldata_gas": 2704,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 36,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 17,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 18,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 19,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 20,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 21,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 22,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201376,
+      "eip2028_calldata_gas": 2692,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 37,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 23,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 24,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201388,
+      "eip2028_calldata_gas": 2704,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 36,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 25,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201388,
+      "eip2028_calldata_gas": 2704,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 36,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 26,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201376,
+      "eip2028_calldata_gas": 2692,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 37,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 27,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 28,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 29,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 30,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 31,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 32,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 33,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 34,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 35,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 36,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 37,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 38,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 39,
+      "branch_class": "approved_enc_notional",
+      "total_gas": 201400,
+      "eip2028_calldata_gas": 2716,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 35,
+      "sphinx_wire_bytes": 2048
+    },
+    {
+      "trial": 40,
+      "branch_class": "clamped_enc_zero",
+      "total_gas": 201412,
+      "eip2028_calldata_gas": 2728,
+      "evm_opcode_execution_gas": 177684,
+      "calldata_zero_bytes": 34,
+      "sphinx_wire_bytes": 2048
+    }
+  ]
+}

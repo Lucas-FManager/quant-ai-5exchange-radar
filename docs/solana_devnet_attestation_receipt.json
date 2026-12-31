@@ -1,7 +1,7 @@
 {
   "schema": "quant-ai-solana-devnet-attestation-receipt/v1.7.0",
-  "status": "AWAITING_DEVNET_FAUCET_FUNDING",
-  "generated_at_utc": "2026-12-31T17:04:48Z",
+  "status": "CONFIRMED_ONCHAIN_DEVNET",
+  "generated_at_utc": "2026-12-31T17:34:27Z",
   "cluster": "solana-devnet",
   "genesis_hash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
   "rpc_endpoint": "https://api.devnet.solana.com",
@@ -11,40 +11,23 @@
   "erc8021_builder_code": "bc_eethn25a",
   "oos_merkle_root_sha256": "929ae8bdeb53d79be4cd03d61fc04faeae6d2ef20b2955d836859c80b259abf0",
   "memo_program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
-  "required_min_lamports": 25000,
-  "current_balance_lamports": 0,
-  "faucet_instructions": "Paste 8WVKJ9JJrDjX6UBz96f6wYazv5nPuKiu3xJBVrWKvcY6 into https://faucet.solana.com (Devnet) while --watch is running.",
-  "airdrop_rpc_probe": {
-    "ok": false,
-    "attempts": [
-      {
-        "rpc": "https://api.devnet.solana.com",
-        "lamports": 100000000,
-        "http_code": 410,
-        "error": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 410,\"message\":\"The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com\"}, \"id\": 1 } \r\n"
-      },
-      {
-        "rpc": "https://api.devnet.solana.com",
-        "lamports": 50000000,
-        "http_code": 410,
-        "error": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 410,\"message\":\"The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com\"}, \"id\": 1 } \r\n"
-      },
-      {
-        "rpc": "https://api.devnet.solana.com",
-        "lamports": 10000000,
-        "http_code": 410,
-        "error": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 410,\"message\":\"The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com\"}, \"id\": 1 } \r\n"
-      }
-    ]
-  },
-  "prepared_signed_memo_payloads": [
+  "attester_post_balance_lamports": 4999990000,
+  "transactions_count": 2,
+  "transactions": [
     {
       "attestation_id": "zero_disclosure_oos_merkle_anchor",
-      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
-      "pre_signed_ed25519_signature_preview": "3udY4uKqYJec943ha7VtbL1ZEdf9XCRMsZcyd4HcRGaoQss1R8S9tARGRA7wY9JrY1wo7WKrMm5iWHbHm4FdKpSm",
-      "ed25519_sigverify_passed_on_devnet": true,
+      "title": "Zero-Disclosure 60/20/20 Walk-Forward OOS SHA-256 Merkle Root Anchor",
+      "signature": "4dSAGzmCDkVNrBgqqFQBd6ZXM4opT3nAxWkLxtjKxmrBQrRNmRpXfYsRkr56Y7QnjYNUT1yAHWd2E1imW7LcYHkX",
+      "signature_verified_local": true,
+      "confirmation_status": "finalized",
+      "slot": 539186198,
+      "block_time_utc": "2026-12-31T17:34:28Z",
+      "fee_lamports": 5000,
       "wire_size_bytes": 387,
-      "recent_blockhash_sampled": "By233F7cQ4jBRX5vBs948iWdoann2rEGxchpbf3daFZr",
+      "recent_blockhash": "Hz8ctggH5xBGtCxzZLGZdy3UsgkQmCAQEsXSkwM8U4nP",
+      "last_valid_block_height": 526109992,
+      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "signer_attester": "8WVKJ9JJrDjX6UBz96f6wYazv5nPuKiu3xJBVrWKvcY6",
       "memo_utf8": "{\"p\":\"quant-ai-mcp\",\"v\":\"1.7.0\",\"builder\":\"@quantai_lucas\",\"payout\":\"AQ5RKHgNyzpet64NZwCkywQ7Ai4EteYHF8PnWdr9Mdv9\",\"oos_merkle_sha256\":\"929ae8bdeb53d79be4cd03d61fc04faeae6d2ef20b2955d836859c80b259abf0\",\"lookahead\":0}",
       "memo_json": {
         "p": "quant-ai-mcp",
@@ -54,25 +37,30 @@
         "oos_merkle_sha256": "929ae8bdeb53d79be4cd03d61fc04faeae6d2ef20b2955d836859c80b259abf0",
         "lookahead": 0
       },
-      "live_devnet_svm_simulation": {
-        "devnet_slot": 539178777,
-        "err": null,
-        "units_consumed": 77675,
-        "logs": [
-          "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
-          "Program log: Memo (len 216): \"{\\\"p\\\":\\\"quant-ai-mcp\\\",\\\"v\\\":\\\"1.7.0\\\",\\\"builder\\\":\\\"@quantai_lucas\\\",\\\"payout\\\":\\\"AQ5RKHgNyzpet64NZwCkywQ7Ai4EteYHF8PnWdr9Mdv9\\\",\\\"oos_merkle_sha256\\\":\\\"929ae8bdeb53d79be4cd03d61fc04faeae6d2ef20b2955d836859c80b259abf0\\\",\\\"lookahead\\\":0}\"",
-          "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 77675 of 200000 compute units",
-          "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
-        ]
-      }
+      "log_messages": [
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+        "Program log: Signed by 8WVKJ9JJrDjX6UBz96f6wYazv5nPuKiu3xJBVrWKvcY6",
+        "Program log: Memo (len 216): \"{\\\"p\\\":\\\"quant-ai-mcp\\\",\\\"v\\\":\\\"1.7.0\\\",\\\"builder\\\":\\\"@quantai_lucas\\\",\\\"payout\\\":\\\"AQ5RKHgNyzpet64NZwCkywQ7Ai4EteYHF8PnWdr9Mdv9\\\",\\\"oos_merkle_sha256\\\":\\\"929ae8bdeb53d79be4cd03d61fc04faeae6d2ef20b2955d836859c80b259abf0\\\",\\\"lookahead\\\":0}\"",
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 91175 of 200000 compute units",
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
+      ],
+      "solscan_devnet_url": "https://solscan.io/tx/4dSAGzmCDkVNrBgqqFQBd6ZXM4opT3nAxWkLxtjKxmrBQrRNmRpXfYsRkr56Y7QnjYNUT1yAHWd2E1imW7LcYHkX?cluster=devnet",
+      "solana_explorer_devnet_url": "https://explorer.solana.com/tx/4dSAGzmCDkVNrBgqqFQBd6ZXM4opT3nAxWkLxtjKxmrBQrRNmRpXfYsRkr56Y7QnjYNUT1yAHWd2E1imW7LcYHkX?cluster=devnet"
     },
     {
       "attestation_id": "cex_solana_jlp_carry_erc8021_proof",
-      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
-      "pre_signed_ed25519_signature_preview": "2ZVHxsLAy38DapcPk2TDPhKtwBNMJdPDAyngYAE87QvFS8sfKw4KeYGKqjKD37DfFnh6XduKseMZGYh4uLMHSE9w",
-      "ed25519_sigverify_passed_on_devnet": true,
+      "title": "5-CEX (3,748 Perps) x $610.8M Jupiter JLP Carry & ERC-8021 Builder Proof",
+      "signature": "3xbEPRiV5hmuG4wtzNxh91m73qGz1YKEnjrqkvM2AjDqs7H2UUkKDgBuzYbrQjY3oWXbnBRBQHKGVkxXcPjXfdkq",
+      "signature_verified_local": true,
+      "confirmation_status": "finalized",
+      "slot": 539186213,
+      "block_time_utc": "2026-12-31T17:34:31Z",
+      "fee_lamports": 5000,
       "wire_size_bytes": 290,
-      "recent_blockhash_sampled": "By233F7cQ4jBRX5vBs948iWdoann2rEGxchpbf3daFZr",
+      "recent_blockhash": "787cTYTLZgMQ62M36F1HT347HA35cWMF7WYz484kJKXp",
+      "last_valid_block_height": 526110007,
+      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "signer_attester": "8WVKJ9JJrDjX6UBz96f6wYazv5nPuKiu3xJBVrWKvcY6",
       "memo_utf8": "{\"p\":\"quant-ai-solana-carry\",\"v\":\"1.7.0\",\"cex_perps\":3748,\"jlp_aum_usd\":610820000,\"be_max_h\":24,\"erc8021\":\"bc_eethn25a\"}",
       "memo_json": {
         "p": "quant-ai-solana-carry",
@@ -82,17 +70,15 @@
         "be_max_h": 24,
         "erc8021": "bc_eethn25a"
       },
-      "live_devnet_svm_simulation": {
-        "devnet_slot": 539178779,
-        "err": null,
-        "units_consumed": 43876,
-        "logs": [
-          "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
-          "Program log: Memo (len 120): \"{\\\"p\\\":\\\"quant-ai-solana-carry\\\",\\\"v\\\":\\\"1.7.0\\\",\\\"cex_perps\\\":3748,\\\"jlp_aum_usd\\\":610820000,\\\"be_max_h\\\":24,\\\"erc8021\\\":\\\"bc_eethn25a\\\"}\"",
-          "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 43876 of 200000 compute units",
-          "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
-        ]
-      }
+      "log_messages": [
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+        "Program log: Signed by 8WVKJ9JJrDjX6UBz96f6wYazv5nPuKiu3xJBVrWKvcY6",
+        "Program log: Memo (len 120): \"{\\\"p\\\":\\\"quant-ai-solana-carry\\\",\\\"v\\\":\\\"1.7.0\\\",\\\"cex_perps\\\":3748,\\\"jlp_aum_usd\\\":610820000,\\\"be_max_h\\\":24,\\\"erc8021\\\":\\\"bc_eethn25a\\\"}\"",
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 57376 of 200000 compute units",
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
+      ],
+      "solscan_devnet_url": "https://solscan.io/tx/3xbEPRiV5hmuG4wtzNxh91m73qGz1YKEnjrqkvM2AjDqs7H2UUkKDgBuzYbrQjY3oWXbnBRBQHKGVkxXcPjXfdkq?cluster=devnet",
+      "solana_explorer_devnet_url": "https://explorer.solana.com/tx/3xbEPRiV5hmuG4wtzNxh91m73qGz1YKEnjrqkvM2AjDqs7H2UUkKDgBuzYbrQjY3oWXbnBRBQHKGVkxXcPjXfdkq?cluster=devnet"
     }
   ]
 }

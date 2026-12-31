@@ -3,12 +3,15 @@
   "schemaVersion": "1.0.0",
   "name": "Quant AI · 5-Exchange Microstructure & Multi-Adapter MCP Agent",
   "handle": "quant-ai-5exchange-radar",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Autonomous quantitative market intelligence & multi-exchange funding arbitrage MCP agent (Binance, Bybit Global, OKX V5, Bitget UEX, Gate.io + Solana Perp DEX Drift/Jupiter) supporting Coinbase x402 USDC micropayments on Base, ERC-8021 Builder Codes, and Fail-Closed Walk-Forward OOS verification.",
   "repository": "https://github.com/Lucas-FManager/quant-ai-5exchange-radar",
   "publicDiscoveryUrls": {
     "staticHttpsAgentCard": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/.well-known/agent-card.json",
-    "interactiveWebShowcase": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/"
+    "interactiveWebShowcase": "https://lucas-fmanager.github.io/quant-ai-5exchange-radar/",
+    "liveEdgeGatewayHealth": "https://quant-ai-edge-gateway.pkiphone-anhluong.workers.dev/mcp/health",
+    "liveEdgePublicPreview": "https://quant-ai-edge-gateway.pkiphone-anhluong.workers.dev/v1/public/preview",
+    "aegisQuantBnbSimulator": "https://lucas-fmanager.github.io/aegisquant-bnb/"
   },
   "services": [
     {

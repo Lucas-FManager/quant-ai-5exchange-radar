@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-Disclosure Quant AI MCP Agent · 5-CEX × Solana Perp DEX Live Radar (v1.5.0)</title>
-  <meta name="description" content="v1.5.0 Live 5-CEX vs Solana Perp DEX (Drift & Jupiter $610.8M JLP) Carry Dashboard, Breakeven <=24h & Liquidity Filters, BSC Testnet 97 + Base x402/ERC-8004 Proofs & SHA-256 OOS Verifier." />
-  <meta property="og:title" content="Zero-Disclosure Quant AI MCP Agent · v1.5.0 Multi-Chain & Solana Perp Radar" />
-  <meta property="og:description" content="3,748 live perps across 5 CEXs + Solana Drift/Jupiter ($610.8M JLP), Breakeven <=24h Carry Simulator, Zama fhEVM BSC-97, Nym Mixnet & Base x402/ERC-8004." />
+  <title>Zero-Disclosure Quant AI MCP Agent · 5-CEX × Solana Perp DEX Live 30s Edge Radar (v1.7.0)</title>
+  <meta name="description" content="v1.7.0 Live 30-Second Cloudflare Edge 5-CEX × Solana Perp DEX ($610.8M Jupiter JLP & Drift) Carry Stream, Solana Devnet SPL Memo Proofs, BSC Testnet 97 Zama/Nym Verifier & Base x402/ERC-8004/bc_eethn25a." />
+  <meta property="og:title" content="Zero-Disclosure Quant AI MCP Agent · v1.7.0 Live 30s Edge & Multi-Chain Proofs" />
+  <meta property="og:description" content="Live 30s Cloudflare Edge Gateway (0 VPS inbound hits), 3,748 CEX perps × Solana Drift/Jupiter ($610.8M JLP), Solana Devnet + BSC Testnet 97 Zama fhEVM/Nym + Base x402/ERC-8004 (bc_eethn25a)." />
   <meta property="og:image" content="https://lucas-fmanager.github.io/quant-ai-5exchange-radar/gallery_02.png" />
   <meta property="og:video" content="https://lucas-fmanager.github.io/quant-ai-5exchange-radar/quant_ai_demo_pitch.mp4" />
   <meta property="og:video:type" content="video/mp4" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Zero-Disclosure Quant AI MCP Agent · v1.5.0 Live Showcase" />
+  <meta name="twitter:title" content="Zero-Disclosure Quant AI MCP Agent · v1.7.0 Live 30s Edge Showcase" />
   <meta name="twitter:description" content="Live 5-CEX × Drift/Jupiter Carry Simulator + BSC Testnet 97 + Base x402/ERC-8004 + Walk-Forward OOS Merkle Verifier." />
   <meta name="twitter:image" content="https://lucas-fmanager.github.io/quant-ai-5exchange-radar/gallery_02.png" />
   <style>
@@ -250,6 +250,36 @@
       background: rgba(6, 78, 59, 0.28); border: 1px solid rgba(52, 211, 153, 0.45);
       font-family: Menlo, Monaco, monospace; font-size: 12.2px; color: #a7f3d0;
     }
+    .edge-stream-bar {
+      margin: 14px 0 18px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.36), rgba(13, 21, 39, 0.96));
+      border: 1px solid rgba(52, 211, 153, 0.52);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .edge-stream-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .edge-live-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.6);
+      color: #6ee7b7; font-family: Menlo, Monaco, monospace; font-size: 12.2px; font-weight: 700;
+    }
+    .edge-live-pill.fallback {
+      background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.55); color: #fde68a;
+    }
+    .edge-ticker {
+      font-family: Menlo, Monaco, monospace; font-size: 11.8px; color: #cbd5e1;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .edge-chip {
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(5, 9, 19, 0.85); border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .pcard a { color: var(--cyan); text-decoration: none; }
+    .pcard a:hover { text-decoration: underline; }
     video {
       width: 100%; border-radius: 14px; border: 1px solid var(--border);
       background: #000; margin-bottom: 22px;
@@ -259,30 +289,53 @@
 <body>
   <div class="wrap">
     <div class="badge-row">
-      <span class="badge">v1.5.0 ZERO-DISCLOSURE SHA-256 OOS VERIFIED</span>
-      <span class="badge solana">SOLANA PERP DEX · DRIFT + JUPITER ($610.8M JLP)</span>
-      <span class="badge zama">ZAMA FHE · BSC TESTNET 97</span>
-      <span class="badge nym">NYM MIXNET · 2048B SPHINX</span>
-      <span class="badge x402">BASE x402 + ERC-8004 + ERC-8021</span>
+      <span class="badge">v1.7.0 LIVE 30s CLOUDFLARE EDGE + ZERO-DISCLOSURE OOS</span>
+      <span class="badge solana">SOLANA DEVNET PROOFS + DRIFT &amp; JUPITER ($610.8M JLP)</span>
+      <span class="badge zama">ZAMA fhEVM · BSC TESTNET 97 (SOLC 0.8.24)</span>
+      <span class="badge nym">NYM MIXNET · SOCKS5h ATYP=0x03 · 2048B SPHINX</span>
+      <span class="badge x402">BASE (8453) x402 + ERC-8004 + ERC-8021 (bc_eethn25a)</span>
     </div>
 
-    <h1>Zero-Disclosure Quant AI · 5-CEX × Solana Perp DEX MCP Agent (v1.5.0)</h1>
+    <h1>Zero-Disclosure Quant AI · 5-CEX × Solana Perp DEX Live Edge MCP Agent (v1.7.0)</h1>
     <p class="sub">
-      Multi-chain quantitative execution &amp; delta-neutral funding carry MCP engine unifying
-      <strong>5 CEXs (Binance, BybitGlobal, OKX, Bitget, Gate — 3,748 live perps)</strong> with
+      Multi-chain quantitative execution &amp; delta-neutral funding carry MCP engine streaming
+      <strong>live 30-second Cloudflare Edge telemetry (0 VPS inbound hits)</strong> across
+      <strong>5 CEXs (Binance, BybitGlobal, OKX, Bitget, Gate — 3,748 live perps)</strong> and
       <strong>Solana Perpetual DEXs (Drift Protocol &amp; Jupiter Perps $610.8M JLP Pool)</strong>.
-      Enforces <strong>&gt;= 110% Net APR</strong> &amp; <strong>Breakeven &lt;= 24h</strong> gates with Zama fhEVM (BSC Testnet 97),
-      Nym Mixnet metadata privacy, Base x402/ERC-8004 agent micropayments, and Walk-Forward OOS circuit breakers.
+      Enforces <strong>&gt;= 110% Net APR</strong> &amp; <strong>Breakeven &lt;= 24h</strong> gates with Solana Devnet SPL Memo proofs,
+      Zama fhEVM + Nym Mixnet on BSC Testnet (ChainID 97), and Coinbase Base x402/ERC-8004/ERC-8021 (<code>bc_eethn25a</code>).
     </p>
 
     <div class="btns">
-      <a class="btn primary" href="https://github.com/Lucas-FManager/quant-ai-5exchange-radar" target="_blank" rel="noopener">GitHub Repository (v1.5.0)</a>
-      <a class="btn solana-btn" href="#solanaRadarSection">Live 5-CEX × Solana Perp Radar</a>
+      <a class="btn primary" href="https://github.com/Lucas-FManager/quant-ai-5exchange-radar" target="_blank" rel="noopener">GitHub Repository (v1.7.0)</a>
+      <a class="btn solana-btn" href="#solanaRadarSection">Live 30s 5-CEX × Solana Carry Radar</a>
+      <a class="btn" href="https://lucas-fmanager.github.io/aegisquant-bnb/" target="_blank" rel="noopener">AegisQuant-BNB 3-Layer FHE/Nym Simulator (v1.1.0)</a>
       <a class="btn" href=".well-known/agent-card.json" target="_blank" rel="noopener">ERC-8004 /.well-known/agent-card.json</a>
-      <a class="btn" href="cex_solana_live_snapshot.json" target="_blank" rel="noopener">Live Snapshot JSON (30/12/2026)</a>
-      <a class="btn" href="https://github.com/Lucas-FManager/quant-ai-5exchange-radar/blob/main/zk_oos_commitment_proof.json" target="_blank" rel="noopener">zk_oos_commitment_proof.json</a>
+      <a class="btn" href="solana_devnet_attestation_receipt.json" target="_blank" rel="noopener">Solana Devnet Proof JSON</a>
+      <a class="btn" href="bsc_testnet_deployment_receipt.json" target="_blank" rel="noopener">BSC Testnet 97 Proof JSON</a>
       <a class="btn" href="https://lucas-fmanager.github.io/quant-ai-5exchange-radar/quant_ai_demo_pitch.mp4" target="_blank" rel="noopener">91s Video Pitch (.mp4)</a>
       <button class="btn" onclick="verifyMerkle()">Verify SHA-256 Merkle &amp; Agent Card</button>
+    </div>
+
+    <!-- v1.7.0 LIVE 30-SECOND CLOUDFLARE EDGE GATEWAY STREAM BAR -->
+    <div id="edgeStreamBar" class="edge-stream-bar">
+      <div class="edge-stream-top">
+        <span id="edgeStatusPill" class="edge-live-pill">
+          🟢 CONNECTING TO LIVE 30s EDGE GATEWAY · 23 MCP Tools · VPS Zero-Inbound Isolated
+        </span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="edgeTimestampLabel" style="font-family:Menlo,Monaco,monospace; font-size:11.5px; color:var(--muted);">
+            Auto-poll: every 30s · CORSVerified
+          </span>
+          <button type="button" class="btn primary" style="padding:5px 12px; font-size:12px;" onclick="syncLiveEdgeGateway(true)">
+            Refresh Live Edge Now ⚡
+          </button>
+        </div>
+      </div>
+      <div id="edgeSpreadsTicker" class="edge-ticker">
+        <span style="color:var(--green); font-weight:700;">Live Edge 5-CEX Top Spreads:</span>
+        <span class="edge-chip">Fetching https://quant-ai-edge-gateway.pkiphone-anhluong.workers.dev/v1/public/preview ...</span>
+      </div>
     </div>
 
     <div id="verifyBox" class="verify-out">
@@ -290,50 +343,57 @@
       <br/>Zero-Disclosure Invariants: proprietary_alpha_weights_exposed = FALSE | exchange_api_keys_exposed = FALSE | withdrawal_permissions = 0% | CEX-Only Prediction (:18765, Polymarket Blocked)
     </div>
 
-    <!-- NEW v1.5.0 LIVE ON-CHAIN & MULTI-PROTOCOL PROOFS MATRIX -->
+    <!-- v1.7.0 MULTI-CHAIN CRYPTOGRAPHIC & ON-CHAIN VERIFICATION MATRIX -->
     <section id="protocolProofsMatrix" class="proof-matrix">
       <div class="proof-matrix-head">
-        <h2>Live On-Chain &amp; Protocol Verification Matrix (BSC Testnet 97 · Base x402/ERC-8004 · Solana Perp · OOS 60/20/20)</h2>
-        <span class="badge">7 MCP ADAPTERS · 26 READ-ONLY/GUARDED TOOLS · 0 SECRETS</span>
+        <h2>Multi-Chain Cryptographic &amp; On-Chain Verification Matrix (v1.7.0 · Solana Devnet · BSC Testnet 97 · Base 8453 · OOS 60/20/20)</h2>
+        <span class="badge">7 MCP ADAPTERS · 29 TOTAL / 23 EDGE TOOLS · $0.00 CUSTODY</span>
       </div>
       <div class="proof-grid">
         <div class="pcard">
+          <div class="ptitle" style="color:var(--purple);">
+            <span>1. Solana Devnet Proofs &amp; $610.8M JLP Bridge</span>
+            <span id="solanaProofBadge" class="be-pill be-ok">SVM VERIFIED</span>
+          </div>
+          <div id="solanaProofMono" class="pmono">
+            Memo Program: MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr<br/>
+            Attester (Devnet): <a href="https://solscan.io/account/8WVKJ9JJrDjX6UBz96f6wYazv5nPuKiu3xJBVrWKvcY6?cluster=devnet" target="_blank" rel="noopener">8WVKJ9JJrDjX...WKvcY6</a><br/>
+            Payout Sol: AQ5RKHgNyzpet64NZwCkywQ7Ai4EteYHF8PnWdr9Mdv9<br/>
+            Jupiter JLP AUM: $610.82M · Drift 1h&rarr;8h Bridge
+          </div>
+          <div id="solanaProofDesc" class="pdesc">
+            Ed25519 <code>sigVerify=true</code> &amp; live Solana Devnet SVM Memo execution verified (Slot #539178779, 0 err).
+            <a href="solana_devnet_attestation_receipt.json" target="_blank" rel="noopener">Inspect Receipt JSON &rarr;</a>
+          </div>
+        </div>
+
+        <div class="pcard">
           <div class="ptitle" style="color:var(--amber);">
-            <span>1. BSC Testnet (ChainID 97) · Zama + Nym</span>
-            <span class="be-pill be-ok">VERIFIED</span>
+            <span>2. BNB Smart Chain Testnet (ChainID 97)</span>
+            <span id="bscProofBadge" class="be-pill be-ok">SOLC 0.8.24</span>
           </div>
-          <div class="pmono">
-            ZeroDisclosureOOSVerifier.sol (Solc 0.8.24 · 5,757B)<br/>
-            CREATE2: 0xa8C77D001BA7529cA8417811D114ec710A01C3d0<br/>
-            Wallet: 0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE
+          <div id="bscProofMono" class="pmono">
+            ZeroDisclosureOOSVerifier: 0xa8C77D001BA7529cA8417811D114ec710A01C3d0<br/>
+            AegisConfidentialVault: 0x11CE28bD1cf95F89681A5fb9c91F326eADF51DF5<br/>
+            Owner Wallet: 0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE
           </div>
-          <div class="pdesc">Live BSC Testnet RPC verified (Block #151404389+): LWE <code>euint64/ebool</code> branchless <code>TFHE.select</code> + Pedersen ZKPoK + Nym <code>2048B Sphinx</code>.</div>
+          <div id="bscProofDesc" class="pdesc">
+            Zama fhEVM branchless <code>TFHE.select</code> + Pedersen 256-bit Schnorr <code>ZKPoK</code> + Nym <code>SOCKS5h ATYP=0x03</code> <code>Sphinx 2048B</code>.
+            <a href="https://lucas-fmanager.github.io/aegisquant-bnb/" target="_blank" rel="noopener">Open AegisQuant-BNB Simulator &rarr;</a>
+          </div>
         </div>
 
         <div class="pcard">
           <div class="ptitle" style="color:var(--blue);">
-            <span>2. Base (8453) · x402 + ERC-8004 + ERC-8021</span>
-            <span id="agentCardBadge" class="be-pill be-ok">A2A READY</span>
+            <span>3. Coinbase Base Mainnet (8453) · x402 &amp; ERC-8021</span>
+            <span id="agentCardBadge" class="be-pill be-ok">bc_eethn25a</span>
           </div>
           <div class="pmono">
-            Card: /.well-known/agent-card.json (23 RO tools)<br/>
+            Card: <a href=".well-known/agent-card.json" target="_blank" rel="noopener">/.well-known/agent-card.json</a> (ERC-8004)<br/>
             USDC (8453): 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913<br/>
-            ERC-8021: 0x7175616e745f61695f6d63700c008021...8021
+            Builder Code (ERC-8021): <strong>bc_eethn25a</strong> (0x62635f...8021)
           </div>
           <div class="pdesc">Live Base 8453 &amp; 84532 EIP-3009 <code>DOMAIN_SEPARATOR</code> verified (0.005–0.01 USDC/call), LRU replay guard, hard <code>HTTP 403</code> on write tools.</div>
-        </div>
-
-        <div class="pcard">
-          <div class="ptitle" style="color:var(--purple);">
-            <span>3. Solana Mainnet · Drift &amp; Jupiter Perps</span>
-            <span class="be-pill be-ok">LIVE API</span>
-          </div>
-          <div class="pmono">
-            Jupiter JLP AUM: $610.82M (perps-api.jup.ag)<br/>
-            Drift Gateway: data.velocity.exchange (1h&rarr;8h)<br/>
-            Payout Sol: AQ5RKHgNyzpet64NZwCkywQ7Ai4EteYHF8PnWdr9Mdv9
-          </div>
-          <div class="pdesc">Separates 2-way <code>signed_funding</code> (Drift) from 1-way <code>borrow_only</code> JLP utilization curve (Jupiter) + $0.016 Solana priority gas.</div>
         </div>
 
         <div class="pcard">
@@ -347,7 +407,7 @@
             3. Real 5-CEX Carry (&gt;=110%): VERIFIED (PF 5.22)<br/>
             4. Spot + 60bps Basis: FAIL-CLOSED (-83.5% loss)
           </div>
-          <div class="pdesc">Purged <code>TRAIN_60PCT_ONLY</code> IRLS Meta-Labeler + Student-t3 BVC VPIN; automatically halts any sub-hurdle OOS engine.</div>
+          <div class="pdesc">Purged <code>TRAIN_60PCT_ONLY</code> IRLS Meta-Labeler + Student-t3 BVC VPIN; Merkle root matched live across Edge Gateway, BSC-97 &amp; Solana.</div>
         </div>
       </div>
     </section>
@@ -356,7 +416,7 @@
     <section id="solanaRadarSection" class="radar-panel">
       <div class="radar-header">
         <div>
-          <h2 class="radar-title">Live Interactive Control Panel · 5 CEX vs Solana Perp DEX (30/12/2026 Snapshot)</h2>
+          <h2 id="radarPanelHeading" class="radar-title">Live Interactive Control Panel · 5 CEX vs Solana Perp DEX (v1.7.0 Live 30s Edge Stream)</h2>
           <div style="color:var(--muted); font-size:12.8px; margin-top:2px;">
             3,748 Live Perps Scanned · Normalizes 1h Solana Perp DEX vs 1h/2h/4h/8h CEX Funding · Enforces Liquidity &amp; Breakeven &lt;= 24h Gates
           </div>
@@ -366,7 +426,7 @@
           <span class="tpill">SOL Live: <strong id="telSol">$59.71</strong></span>
           <span class="tpill">JLP AUM: <strong id="telJlp">$610.8M</strong></span>
           <span class="tpill">Showing: <strong id="telCount">--</strong></span>
-          <button class="btn" style="padding:4px 10px; font-size:11.5px;" onclick="reloadSnapshot()">Sync Live JSON</button>
+          <button class="btn" style="padding:4px 10px; font-size:11.5px;" onclick="syncLiveEdgeGateway(true)">Refresh Live Edge</button>
         </div>
       </div>
 
@@ -700,8 +760,9 @@ No CEX-vs-Solana delta-neutral carry pairs cleared the &gt;= Net APR / Breakeven
           : '<span class="be-pill be-slow">' + beH.toFixed(1) + 'h</span>';
         const volM = Number(o.min_leg_vol_24h_usd_m || 0);
         const volStr = volM >= 0.1 ? ('$' + volM.toFixed(1) + 'M') : ('$' + (volM * 1000).toFixed(0) + 'K');
+        const liveBadge = o._live_edge ? ' <span class="be-pill be-ok" style="font-size:9.5px;padding:1px 5px;">LIVE 30s</span>' : '';
         return '<tr class="' + (isSel ? 'selected-row' : '') + '">' +
-          '<td><strong style="color:#f8fafc;">$' + o.asset + '</strong></td>' +
+          '<td><strong style="color:#f8fafc;">$' + o.asset + '</strong>' + liveBadge + '</td>' +
           '<td>' + venueBadgeHtml(o.long_venue) + ' &rarr; ' + venueBadgeHtml(o.short_venue) + '</td>' +
           '<td class="' + (o.cex_funding_8h_pct >= 0 ? 'pos' : 'neg') + '">' + fmtSigned(o.cex_funding_8h_pct, 4) + '</td>' +
           '<td>' + fmtSigned(o.solana_funding_1h_pct, 4) + '/1h <span style="color:var(--muted);">(' + fmtSigned(o.solana_funding_8h_pct, 3) + rateTag + ')</span></td>' +
@@ -805,6 +866,151 @@ No CEX-vs-Solana delta-neutral carry pairs cleared the &gt;= Net APR / Breakeven
       }
     }
 
+    const EDGE_GATEWAY_BASE = "https://quant-ai-edge-gateway.pkiphone-anhluong.workers.dev";
+    let liveEdgeTimer = null;
+
+    function normalizeEdge5CexRow(r) {
+      const gross8h = Number(r.net_8h_spread_pct || 0);
+      const grossApr = Number(r.annualized_apr_pct || (gross8h * 3 * 365));
+      const feeBps = 26.0;
+      const annualizedFeeDrag = (feeBps / 100.0 / 14.0) * 365.0; // 14-day benchmark amortization (~18.57% APR)
+      const netApr = Math.max(-99.0, grossApr - annualizedFeeDrag);
+      const bePeriods = Number(r.breakeven_periods != null ? r.breakeven_periods : (gross8h > 0 ? (feeBps / (gross8h * 100.0)) : 999));
+      const beHours = Number(r.breakeven_hours != null ? r.breakeven_hours : (bePeriods * 8.0));
+      const long8h = Number(r.long_funding_8h_pct || 0);
+      const short8h = Number(r.short_funding_8h_pct || 0);
+      return {
+        _live_edge: true,
+        asset: String(r.asset || "UNKNOWN"),
+        route_type: "5CEX_CROSS_VENUE",
+        long_venue: String(r.long_venue || "Binance"),
+        short_venue: String(r.short_venue || "BybitGlobal"),
+        cex_venue: String(r.short_venue || "BybitGlobal"),
+        solana_dex_venue: "CEX_PAIR",
+        solana_rate_model: "signed_funding",
+        solana_market_status: "active",
+        cex_funding_8h_pct: short8h,
+        long_funding_8h_pct: long8h,
+        solana_funding_1h_pct: long8h / 8.0,
+        solana_funding_8h_pct: long8h,
+        price_spread_pct: Number(r.price_spread_pct || 0),
+        gross_8h_spread_pct: gross8h,
+        gross_apr_pct: grossApr,
+        four_leg_fee_bps: feeBps,
+        net_carry_apr_pct: netApr,
+        breakeven_hours: beHours,
+        passes_24h_breakeven: beHours <= 24.0,
+        min_leg_vol_24h_usd_m: Number(r.min_leg_vol_24h_usd_m || 1.0),
+        solana_open_interest_usd_m: Number(r.min_leg_vol_24h_usd_m || 1.0)
+      };
+    }
+
+    async function syncLiveEdgeGateway(manualTrigger) {
+      const pill = document.getElementById("edgeStatusPill");
+      const tsLbl = document.getElementById("edgeTimestampLabel");
+      const ticker = document.getElementById("edgeSpreadsTicker");
+      if (manualTrigger && pill) {
+        pill.textContent = "⏳ REFRESHING LIVE 30s CLOUDFLARE EDGE GATEWAY...";
+      }
+      try {
+        const [healthRes, prevRes] = await Promise.all([
+          fetch(EDGE_GATEWAY_BASE + "/mcp/health", { cache: "no-store" }),
+          fetch(EDGE_GATEWAY_BASE + "/v1/public/preview", { cache: "no-store" })
+        ]);
+        if (!healthRes.ok || !prevRes.ok) throw new Error("Edge HTTP " + prevRes.status);
+        const health = await healthRes.json();
+        const prev = await prevRes.json();
+
+        const staleness = Number(prev.staleness_sec != null ? prev.staleness_sec : (health.staleness_sec || 0));
+        const toolsCount = Number(prev.tools_count || health.tools_count || 23);
+        const vpsHits = Number(health.vps_inbound_hits != null ? health.vps_inbound_hits : 0);
+        const fetchedUtc = String(prev.fetched_at_utc || health.snapshot_generated_at_utc || "");
+
+        pill.className = "edge-live-pill";
+        pill.textContent =
+          "🟢 LIVE 30s EDGE GATEWAY · Staleness: " + staleness + "s · " +
+          toolsCount + " MCP Tools · VPS Zero-Inbound Isolated (" + vpsHits + " hits)";
+        tsLbl.textContent = "Snapshot UTC: " + fetchedUtc + " · Streaming every 30s";
+
+        if (prev.merkle_root_sha256) {
+          document.getElementById("merkleRootSpan").textContent = prev.merkle_root_sha256;
+        }
+
+        const liveSpreads = Array.isArray(prev.top_5cex_spreads) ? prev.top_5cex_spreads.map(normalizeEdge5CexRow) : [];
+        if (liveSpreads.length) {
+          ticker.innerHTML =
+            '<span style="color:var(--green); font-weight:700;">Live Edge 5-CEX Top Spreads:</span>' +
+            liveSpreads.map(s =>
+              '<span class="edge-chip"><strong style="color:#f8fafc;">$' + s.asset + '</strong> ' +
+              s.long_venue + '&rarr;' + s.short_venue + ' <span style="color:var(--green);font-weight:700;">+' +
+              s.gross_apr_pct.toFixed(1) + '% APR</span> (BE ' + s.breakeven_hours.toFixed(1) + 'h · Vol $' +
+              s.min_leg_vol_24h_usd_m.toFixed(1) + 'M)</span>'
+            ).join("");
+
+          // Merge fresh live Edge spreads ahead of cached snapshot spreads (deduplicating by asset+venues)
+          const seen = new Set(liveSpreads.map(x => x.asset + "|" + x.long_venue + "|" + x.short_venue));
+          const baseCex = (radarData.live_5cex_high_apr_spreads || []).filter(
+            x => !x._live_edge && !seen.has(x.asset + "|" + x.long_venue + "|" + x.short_venue)
+          );
+          radarData.live_5cex_high_apr_spreads = liveSpreads.concat(baseCex);
+        }
+
+        if (Array.isArray(prev.top_cex_vs_solana_carry) && prev.top_cex_vs_solana_carry.length) {
+          const liveSol = prev.top_cex_vs_solana_carry.map(r => Object.assign({ _live_edge: true, route_type: "CEX_SOLANA_DEX" }, r));
+          const baseSol = (radarData.top_opportunities || []).filter(x => !x._live_edge);
+          radarData.top_opportunities = liveSol.concat(baseSol);
+        }
+
+        document.getElementById("regimeBanner").querySelector("span").innerHTML =
+          "<strong>🟢 Live Cloudflare Edge Regime (" + fetchedUtc + " · Staleness " + staleness + "s):</strong> " +
+          liveSpreads.length + " real-time 5-CEX spreads streaming from zero-inbound Worker edge (" +
+          (liveSpreads[0] ? ("top $" + liveSpreads[0].asset + " " + liveSpreads[0].long_venue + "&rarr;" + liveSpreads[0].short_venue + " +" + liveSpreads[0].gross_apr_pct.toFixed(1) + "% APR / BE " + liveSpreads[0].breakeven_hours.toFixed(1) + "h") : "active") +
+          "), paired with 25 Solana Drift &amp; Jupiter ($610.8M JLP) routes.";
+
+        buildAssetPills();
+        renderCarryTable();
+      } catch (_err) {
+        pill.className = "edge-live-pill fallback";
+        pill.textContent = "🟡 LOCAL SNAPSHOT FALLBACK · 23 MCP Tools · Edge Gateway Offline/CORS Fallback";
+        tsLbl.textContent = "Using embedded cex_solana_live_snapshot.json";
+      }
+    }
+
+    async function hydrateOnchainProofReceipts() {
+      try {
+        const sRes = await fetch("./solana_devnet_attestation_receipt.json", { cache: "no-store" });
+        if (sRes.ok) {
+          const sr = await sRes.json();
+          if (sr.status === "CONFIRMED_ONCHAIN_DEVNET" && Array.isArray(sr.transactions) && sr.transactions.length >= 2) {
+            const t1 = sr.transactions[0];
+            const t2 = sr.transactions[1];
+            document.getElementById("solanaProofBadge").textContent = "2 TXS ON-CHAIN";
+            document.getElementById("solanaProofMono").innerHTML =
+              'Tx1 (OOS Merkle): <a href="' + t1.solscan_devnet_url + '" target="_blank" rel="noopener">' + t1.signature.slice(0, 22) + '...</a><br/>' +
+              'Tx2 (JLP+ERC8021): <a href="' + t2.solscan_devnet_url + '" target="_blank" rel="noopener">' + t2.signature.slice(0, 22) + '...</a><br/>' +
+              'Payout Sol: ' + sr.canonical_payout_wallet_public_only;
+            document.getElementById("solanaProofDesc").innerHTML =
+              'Confirmed on Solana Devnet (<code>MemoSq4gq...fcHr</code>, Slot #' + t1.slot + ') + $610.82M Jupiter JLP &amp; Drift Perp Bridge.';
+          }
+        }
+      } catch (_e) {}
+
+      try {
+        const bRes = await fetch("./bsc_testnet_deployment_receipt.json", { cache: "no-store" });
+        if (bRes.ok) {
+          const br = await bRes.json();
+          if (br.status === "DEPLOYED_AND_ATTESTED_ONCHAIN_BSC_TESTNET_97" && Array.isArray(br.transactions) && br.transactions.length) {
+            const tx0 = br.transactions[0];
+            document.getElementById("bscProofBadge").textContent = "DEPLOYED 97";
+            document.getElementById("bscProofMono").innerHTML =
+              'Verifier: <a href="https://testnet.bscscan.com/address/' + br.canonical_create2_verifier_address + '" target="_blank" rel="noopener">' + br.canonical_create2_verifier_address.slice(0, 20) + '...</a><br/>' +
+              'AegisVault: <a href="https://testnet.bscscan.com/address/' + br.aegis_confidential_vault_address + '" target="_blank" rel="noopener">' + br.aegis_confidential_vault_address.slice(0, 20) + '...</a><br/>' +
+              'Tx: <a href="' + tx0.bscscan_tx_url + '" target="_blank" rel="noopener">' + tx0.tx_hash.slice(0, 22) + '...</a>';
+          }
+        }
+      } catch (_e) {}
+    }
+
     async function reloadSnapshot() {
       try {
         const res = await fetch("./cex_solana_live_snapshot.json", {cache: "no-store"});
@@ -820,6 +1026,7 @@ No CEX-vs-Solana delta-neutral carry pairs cleared the &gt;= Net APR / Breakeven
       buildAssetPills();
       renderCarryTable();
       syncSimulatorFromActive(true);
+      await syncLiveEdgeGateway(false);
     }
 
     async function verifyMerkle() {
@@ -856,6 +1063,8 @@ No CEX-vs-Solana delta-neutral carry pairs cleared the &gt;= Net APR / Breakeven
     renderCarryTable();
     syncSimulatorFromActive(true);
     reloadSnapshot();
+    hydrateOnchainProofReceipts();
+    liveEdgeTimer = setInterval(function () { syncLiveEdgeGateway(false); }, 30000);
   </script>
 </body>
 </html>

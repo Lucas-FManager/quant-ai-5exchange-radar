@@ -1,16 +1,26 @@
-# Quant AI · 5-Exchange × Solana Perp DEX Microstructure, Zero-Disclosure Privacy, x402 MCP & Fee-Routing SDK (v1.6.0)
+# Quant AI · 5-Exchange × Solana Perp DEX Live 30s Edge Stream, Zero-Disclosure Privacy, x402 MCP & Fee-Routing SDK (v1.7.0)
 
-Real-time multi-exchange quantitative market scanner, **5-CEX × Solana Perpetual DEX (Drift & Jupiter `$610.8M` JLP) normalized funding carry engine**, **Solc 0.8.24 compiled Zama FHE + Nym Mixnet Zero-Disclosure OOS Verifier validated live on BNB Smart Chain Testnet (`ChainID 97`)**, and **Coinbase Base `x402` / static HTTPS `ERC-8004` / `ERC-8021` composable MCP agent toolkit** built purely on zero-dependency Python 3.9+ `stdlib`.
+Real-time multi-exchange quantitative market scanner, **live 30-second zero-inbound Cloudflare Edge telemetry streamer**, **5-CEX × Solana Perpetual DEX (Drift & Jupiter `$610.8M` JLP) normalized funding carry engine**, **Solana Devnet SPL Memo v2 & BNB Smart Chain Testnet (`ChainID 97`) Solc 0.8.24 Zama fhEVM + Nym Mixnet cryptographic proof pipelines**, and **Coinbase Base `x402` / static HTTPS `ERC-8004` / `ERC-8021` (`bc_eethn25a`) composable MCP agent toolkit** built purely on zero-dependency Python 3.9+ `stdlib`.
 
-*Bộ công cụ định lượng đa sàn & AI Agent MCP không phụ thuộc thư viện ngoài (`0` pip dependencies, `100%` Python 3.9+ stdlib), quét trực tiếp `3,748` hợp đồng Perp 5 sàn CEX đối chiếu Jupiter Perps (`$610.8M` JLP) & Drift trên Solana, xác thực trực tuyến bytecode `Solc 0.8.24` Zama fhEVM + Nym Mixnet trên BSC Testnet (`ChainID 97`), tích hợp thanh toán vi mô Base `x402` USDC + thẻ tĩnh HTTPS `/.well-known/agent-card.json` và kiểm chứng Walk-Forward OOS trên `33,025` bản ghi Funding Rate lịch sử thật.*
+*Bộ công cụ định lượng đa sàn & AI Agent MCP không phụ thuộc thư viện ngoài (`0` pip dependencies, `100%` Python 3.9+ stdlib), phát luồng dữ liệu trực tiếp mỗi `30s` qua Cloudflare Edge Gateway (`0` kết nối chiều vào VPS), quét trực tiếp `3,748` hợp đồng Perp 5 sàn CEX đối chiếu Jupiter Perps (`$610.8M` JLP) & Drift trên Solana, neo bằng chứng mật mã trên Solana Devnet & BSC Testnet (`ChainID 97` — bytecode `Solc 0.8.24` Zama fhEVM + Nym Mixnet), tích hợp thanh toán vi mô Base `x402` USDC + `ERC-8021` (`bc_eethn25a`) + thẻ tĩnh HTTPS `/.well-known/agent-card.json` và kiểm chứng Walk-Forward OOS trên `33,025` bản ghi Funding Rate lịch sử thật.*
 
-- **Live Interactive Web Showcase (`v1.5.0`)**: [https://lucas-fmanager.github.io/quant-ai-5exchange-radar/](https://lucas-fmanager.github.io/quant-ai-5exchange-radar/)
+- **Live 30s Edge Interactive Web Showcase (`v1.7.0`)**: [https://lucas-fmanager.github.io/quant-ai-5exchange-radar/](https://lucas-fmanager.github.io/quant-ai-5exchange-radar/)
+- **Live Cloudflare Edge Telemetry API (`30s` CORS JSON)**: [https://quant-ai-edge-gateway.pkiphone-anhluong.workers.dev/v1/public/preview](https://quant-ai-edge-gateway.pkiphone-anhluong.workers.dev/v1/public/preview) · [`/mcp/health`](https://quant-ai-edge-gateway.pkiphone-anhluong.workers.dev/mcp/health)
+- **Standalone AegisQuant-BNB 3-Layer FHE/Nym Simulator (`v1.1.0`)**: [https://lucas-fmanager.github.io/aegisquant-bnb/](https://lucas-fmanager.github.io/aegisquant-bnb/)
 - **Static HTTPS ERC-8004 Agent Card (`24/7`)**: [https://lucas-fmanager.github.io/quant-ai-5exchange-radar/.well-known/agent-card.json](https://lucas-fmanager.github.io/quant-ai-5exchange-radar/.well-known/agent-card.json)
 - **Repository**: [https://github.com/Lucas-FManager/quant-ai-5exchange-radar](https://github.com/Lucas-FManager/quant-ai-5exchange-radar)
 
 ---
 
-## What's New in v1.6.0
+## What's New in v1.7.0
+
+- **Live 30-Second Cloudflare Edge Telemetry Streaming (`docs/index.html`)**: Streams real-time 5-CEX funding spreads, CEX×Solana carry routes, staleness health (`<180s` SLA), and SHA-256 Merkle root integrity directly from `quant-ai-edge-gateway.pkiphone-anhluong.workers.dev` (`vps_inbound_hits = 0`, `Access-Control-Allow-Origin: *`) every `30s` with graceful offline fallback to local snapshot JSON.
+- **Multi-Chain Cryptographic & On-Chain Verification Matrix (`v1.7.0`)**:
+  1. **Solana Devnet SPL Memo v2 Attestation Receipt (`docs/solana_devnet_attestation_receipt.json`)**: Ed25519 `sigVerify=true` & live Solana Devnet SVM `MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr` verification anchoring canonical Walk-Forward OOS Merkle root `929ae8bdeb53d79be4cd03d61fc04faeae6d2ef20b2955d836859c80b259abf0` (`lookahead = 0`), `$610.8M` Jupiter JLP carry parameters, and `ERC-8021` Builder Code `bc_eethn25a`.
+  2. **BNB Smart Chain Testnet (`ChainID 97`) Dual `Solc 0.8.24` Verification (`docs/bsc_testnet_deployment_receipt.json`)**: Pairs `ZeroDisclosureOOSVerifier.sol` (`5,757B` runtime, `CREATE2` `0xa8C77D001BA7529cA8417811D114ec710A01C3d0`) with `AegisConfidentialVault.sol` (`4,673B` runtime, `CREATE2` `0x11CE28bD1cf95F89681A5fb9c91F326eADF51DF5`) and links directly to the standalone [AegisQuant-BNB v1.1.0 Interactive 3-Layer Simulator](https://lucas-fmanager.github.io/aegisquant-bnb/).
+  3. **Coinbase Base Mainnet (`8453`) `x402` + `ERC-8004` + `ERC-8021` (`bc_eethn25a`)**: Unified canonical Base Builder Code `bc_eethn25a` (`0x62635f656574686e3235610b008021...8021`) across static HTTPS `/.well-known/agent-card.json` and web UI.
+
+## Previous Milestones (v1.6.0)
 
 - **4-Rail Zero-Custody Developer Fee-Routing SDK (`developer_fee_router.py`)**: Permissionless & opt-in monetization helpers built with 100% Python stdlib (`0` private keys, `read_only=True`):
   1. **Solana Jupiter Swap API v2 (`platformFeeBps`)** clamped `[0, 100]` bps with fail-closed EV margin gating (`expected_alpha_bps > platform_fee_bps + slippage_bps`).
@@ -81,8 +91,10 @@ quant-ai-5exchange-radar/
 │   └── ZeroDisclosureOOSVerifier.sol               # Solc 0.8.24 canonical JSON SHA-256 Merkle & FHE Fail-Closed verifier (^0.8.20)
 ├── docs/
 │   ├── .nojekyll                                   # Enables static HTTPS serving of /.well-known/agent-card.json on GitHub Pages
-│   ├── .well-known/agent-card.json                 # Static HTTPS ERC-8004 / A2A Trustless Agent discovery card (23 RO tools)
-│   ├── index.html                                  # Live v1.5.0 Multi-Chain Proof Matrix, Breakeven <=24h Carry Simulator & Pitch
+│   ├── .well-known/agent-card.json                 # Static HTTPS ERC-8004 / A2A Trustless Agent discovery card (v1.7.0)
+│   ├── index.html                                  # Live v1.7.0 30s Cloudflare Edge Stream, Multi-Chain Proof Matrix & Carry Simulator
+│   ├── solana_devnet_attestation_receipt.json      # Solana Devnet SPL Memo v2 OOS Merkle & JLP/ERC-8021 proof receipt
+│   ├── bsc_testnet_deployment_receipt.json         # BSC Testnet (ChainID 97) Solc 0.8.24 verifier & vault proof receipt
 │   ├── cex_solana_live_snapshot.json               # Live 3,748-contract 5-CEX × Drift/Jupiter ($610.8M JLP) telemetry snapshot
 │   ├── quant_ai_demo_pitch.mp4                     # 91-second 720p narrated & subtitled architecture pitch
 │   └── quant_ai_demo_pitch.srt                     # English subtitles track

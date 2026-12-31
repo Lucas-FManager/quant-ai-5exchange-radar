@@ -1,0 +1,25 @@
+{
+  "schema": "quant-ai-bsc-testnet-deployment-receipt/v1.7.0",
+  "status": "AWAITING_TESTNET_TBNB_FAUCET",
+  "generated_at_utc": "2026-12-31T17:08:51Z",
+  "network": "BNB Smart Chain Testnet",
+  "chain_id": 97,
+  "rpc_endpoint": "https://bsc-testnet-rpc.publicnode.com",
+  "real_funds_at_risk_usd": 0.0,
+  "isolated_deployer_address": "0xA0c52581AF3e4108B408AeB5e6dD8Bb947f31A5D",
+  "canonical_owner_wallet_public_only": "0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE",
+  "balance_wei": "0",
+  "balance_tbnb": 0.0,
+  "min_required_tbnb": 0.003,
+  "faucet_url": "https://www.bnbchain.org/en/testnet-faucet",
+  "live_chain97_solc0824_verification": {
+    "zero_disclosure_oos_verifier_live_rpc_ok": true,
+    "zero_disclosure_create2_address": "0xa8C77D001BA7529cA8417811D114ec710A01C3d0",
+    "bsc_testnet_block_number": 151722213,
+    "aegis_confidential_vault_live_rpc_ok": true,
+    "aegis_confidential_vault_compiler": "solc 0.8.24+commit.e11b9ed9.Darwin.appleclang (live_local_solc_0.8.24_cli)",
+    "aegis_confidential_vault_runtime_bytes": 4673,
+    "aegis_confidential_vault_create2_address": "0x11CE28bD1cf95F89681A5fb9c91F326eADF51DF5",
+    "aegis_submit_intent_return_words": "0x6d306e28754a79a2a360d56a3d4531e87829ecfded647b876bccc90100006105..."
+  }
+}

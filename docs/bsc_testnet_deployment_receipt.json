@@ -1,25 +1,105 @@
 {
   "schema": "quant-ai-bsc-testnet-deployment-receipt/v1.7.0",
-  "status": "AWAITING_TESTNET_TBNB_FAUCET",
-  "generated_at_utc": "2026-12-31T17:08:51Z",
+  "status": "DEPLOYED_AND_ATTESTED_ONCHAIN_BSC_TESTNET_97",
+  "generated_at_utc": "2026-12-31T17:47:21Z",
   "network": "BNB Smart Chain Testnet",
   "chain_id": 97,
   "rpc_endpoint": "https://bsc-testnet-rpc.publicnode.com",
   "real_funds_at_risk_usd": 0.0,
   "isolated_deployer_address": "0xA0c52581AF3e4108B408AeB5e6dD8Bb947f31A5D",
   "canonical_owner_wallet_public_only": "0xD3Cd6EEEf8E829AF4683DF258593e8900c5758bE",
-  "balance_wei": "0",
-  "balance_tbnb": 0.0,
-  "min_required_tbnb": 0.003,
-  "faucet_url": "https://www.bnbchain.org/en/testnet-faucet",
-  "live_chain97_solc0824_verification": {
-    "zero_disclosure_oos_verifier_live_rpc_ok": true,
-    "zero_disclosure_create2_address": "0xa8C77D001BA7529cA8417811D114ec710A01C3d0",
-    "bsc_testnet_block_number": 151722213,
-    "aegis_confidential_vault_live_rpc_ok": true,
-    "aegis_confidential_vault_compiler": "solc 0.8.24+commit.e11b9ed9.Darwin.appleclang (live_local_solc_0.8.24_cli)",
-    "aegis_confidential_vault_runtime_bytes": 4673,
-    "aegis_confidential_vault_create2_address": "0x11CE28bD1cf95F89681A5fb9c91F326eADF51DF5",
-    "aegis_submit_intent_return_words": "0x6d306e28754a79a2a360d56a3d4531e87829ecfded647b876bccc90100006105..."
+  "deployer_post_balance_tbnb": 6.132e-05,
+  "canonical_create2_verifier_address": "0xa8C77D001BA7529cA8417811D114ec710A01C3d0",
+  "live_attested_verifier_address": "0x2aB69bFd56fd2E80bECd1cC96bCBf50f1700eb2D",
+  "aegis_confidential_vault_address": "0xd2F2B775a9DAdDa0a2B9FbFC7383C3Da830FacBE",
+  "transactions": [
+    {
+      "step": "deploy_zero_disclosure_verifier_live_attester",
+      "tx_hash": "0x23fb1f6fb00a48d7560f2d68564e889e51aba93c9bc02ad4787318103cfb21b8",
+      "tx_hash_matches_local": true,
+      "block_number": 151727311,
+      "gas_used": 1346863,
+      "logs_emitted": 0,
+      "contract_address": "0x2aB69bFd56fd2E80bECd1cC96bCBf50f1700eb2D",
+      "bscscan_tx_url": "https://testnet.bscscan.com/tx/0x23fb1f6fb00a48d7560f2d68564e889e51aba93c9bc02ad4787318103cfb21b8",
+      "bscscan_address_url": "https://testnet.bscscan.com/address/0x2ab69bfd56fd2e80becd1cc96bcbf50f1700eb2d"
+    },
+    {
+      "step": "submit_zero_disclosure_batch_attestation_onchain",
+      "tx_hash": "0xaebb3443c882397444d71c2fb9482beba8824d5d9c23d9fdc2af938998951a86",
+      "tx_hash_matches_local": true,
+      "block_number": 151727317,
+      "gas_used": 291222,
+      "logs_emitted": 6,
+      "contract_address": "0x2aB69bFd56fd2E80bECd1cC96bCBf50f1700eb2D",
+      "bscscan_tx_url": "https://testnet.bscscan.com/tx/0xaebb3443c882397444d71c2fb9482beba8824d5d9c23d9fdc2af938998951a86",
+      "bscscan_address_url": "https://testnet.bscscan.com/address/0x2aB69bFd56fd2E80bECd1cC96bCBf50f1700eb2D"
+    },
+    {
+      "step": "deploy_aegis_confidential_vault_solc_0824",
+      "tx_hash": "0x43319cbea52eed08671150a9f08d19b7095c1b67a89e84688ba9330d7bb0620f",
+      "tx_hash_matches_local": true,
+      "block_number": 151727326,
+      "gas_used": 1183284,
+      "logs_emitted": 0,
+      "contract_address": "0xd2F2B775a9DAdDa0a2B9FbFC7383C3Da830FacBE",
+      "bscscan_tx_url": "https://testnet.bscscan.com/tx/0x43319cbea52eed08671150a9f08d19b7095c1b67a89e84688ba9330d7bb0620f",
+      "bscscan_address_url": "https://testnet.bscscan.com/address/0xd2f2b775a9dadda0a2b9fbfc7383c3da830facbe"
+    },
+    {
+      "step": "submit_confidential_fhe_intent_onchain",
+      "tx_hash": "0xc8f1f6ec409c7b778108d3fc7161fb4ff946dfc8b29bb4e4eecd334512cdb617",
+      "tx_hash_matches_local": true,
+      "block_number": 151727332,
+      "gas_used": 215637,
+      "logs_emitted": 1,
+      "contract_address": "0xd2F2B775a9DAdDa0a2B9FbFC7383C3Da830FacBE",
+      "bscscan_tx_url": "https://testnet.bscscan.com/tx/0xc8f1f6ec409c7b778108d3fc7161fb4ff946dfc8b29bb4e4eecd334512cdb617",
+      "bscscan_address_url": "https://testnet.bscscan.com/address/0xd2F2B775a9DAdDa0a2B9FbFC7383C3Da830FacBE"
+    },
+    {
+      "step": "deploy_zero_disclosure_verifier_canonical_owner_create2",
+      "tx_hash": "0x4eb95c22440614f0fa8557d6d8e395ac79659970f71aff5c4415154e9c8e5d84",
+      "tx_hash_matches_local": true,
+      "block_number": 151727340,
+      "gas_used": 1349819,
+      "logs_emitted": 0,
+      "contract_address": "0xa8C77D001BA7529cA8417811D114ec710A01C3d0",
+      "bscscan_tx_url": "https://testnet.bscscan.com/tx/0x4eb95c22440614f0fa8557d6d8e395ac79659970f71aff5c4415154e9c8e5d84",
+      "bscscan_address_url": "https://testnet.bscscan.com/address/0xa8C77D001BA7529cA8417811D114ec710A01C3d0"
+    }
+  ],
+  "sourcify_verified_source_code": {
+    "provider": "Sourcify V2 Exact Bytecode & Metadata Match (ChainID 97)",
+    "compiler": "solc 0.8.24+commit.e11b9ed9 (evmVersion=paris, optimizer_runs=200)",
+    "contracts": [
+      {
+        "contract": "ZeroDisclosureOOSVerifier (Canonical CREATE2 Owner=0xD3Cd...58bE)",
+        "address": "0xa8C77D001BA7529cA8417811D114ec710A01C3d0",
+        "match": "exact_match (creationMatch=match, runtimeMatch=match)",
+        "match_id": "64648469",
+        "verified_at_utc": "2026-12-31T17:49:08Z",
+        "sourcify_url": "https://repo.sourcify.dev/97/0xa8C77D001BA7529cA8417811D114ec710A01C3d0",
+        "bscscan_url": "https://testnet.bscscan.com/address/0xa8C77D001BA7529cA8417811D114ec710A01C3d0"
+      },
+      {
+        "contract": "ZeroDisclosureOOSVerifier (Live Batch Attested Instance — 6 Logs Emitted)",
+        "address": "0x2aB69bFd56fd2E80bECd1cC96bCBf50f1700eb2D",
+        "match": "exact_match (creationMatch=match, runtimeMatch=match)",
+        "match_id": "64648463",
+        "verified_at_utc": "2026-12-31T17:49:04Z",
+        "sourcify_url": "https://repo.sourcify.dev/97/0x2aB69bFd56fd2E80bECd1cC96bCBf50f1700eb2D",
+        "bscscan_url": "https://testnet.bscscan.com/address/0x2aB69bFd56fd2E80bECd1cC96bCBf50f1700eb2D"
+      },
+      {
+        "contract": "AegisConfidentialVault (Zama fhEVM Confidential Intent Vault — 1 Log Emitted)",
+        "address": "0xd2F2B775a9DAdDa0a2B9FbFC7383C3Da830FacBE",
+        "match": "exact_match (creationMatch=match, runtimeMatch=match)",
+        "match_id": "64648476",
+        "verified_at_utc": "2026-12-31T17:49:12Z",
+        "sourcify_url": "https://repo.sourcify.dev/97/0xd2F2B775a9DAdDa0a2B9FbFC7383C3Da830FacBE",
+        "bscscan_url": "https://testnet.bscscan.com/address/0xd2F2B775a9DAdDa0a2B9FbFC7383C3Da830FacBE"
+      }
+    ]
   }
 }
